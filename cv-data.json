@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-27T14:16:27.663Z",
+  "updatedAt": "2026-12-27T14:19:38.870Z",
   "defaultLocale": "zh-TW",
   "supportedLocales": [
     "zh-TW",
@@ -129,7 +129,7 @@
         "en": "AI_OCR: Cross-System Dual-Engine Document Recognition Platform"
       },
       "summary": {
-        "zh-TW": "專為多系統整合場景打造的智慧文件 OCR 平台。採用 Spring Boot 核心後端、Angular 管理後台與獨立 Python FastAPI AI 服務，並以地端 AnythingLLM 與雲端 Google Gemini 雙引擎進行文件辨識，可透過嵌入式元件整合至既有系統。",
+        "zh-TW": "專為多系統整合場景打造的智慧文件 OCR 平台。採用 Spring Boot 核心後端、Angular 管理後台與獨立 Python FastAPI AI 服務，並以地端 AnythingLLM 與雲端 Google Gemini 雙引擎進行文件辨識，可透過嵌入式元件整合至既有系統。\ngithub網址:https://github.com/terry076223/AI_OCR",
         "en": "An intelligent document OCR platform built for multi-system integration. It combines a Spring Boot core backend, an Angular admin console and a separate Python FastAPI AI service, with on-premises AnythingLLM and cloud-based Google Gemini as dual recognition engines, and can be embedded into existing systems as a component."
       },
       "highlights": [
