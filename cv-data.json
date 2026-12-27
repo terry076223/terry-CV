@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-27T08:33:30.206Z",
+  "updatedAt": "2026-12-27T13:54:03.903Z",
   "defaultLocale": "zh-TW",
   "supportedLocales": [
     "zh-TW",
@@ -210,7 +210,7 @@
         "en": "Tableau Executive BI Dashboard"
       },
       "summary": {
-        "zh-TW": "設計與建置互動式 Tableau 數據儀表板，將多維度營運與公共數據轉化為直覺可視化指標，加速管理層決策洞察。",
+        "zh-TW": "設計與建置互動式 Tableau 數據儀表板，將多維度營運與公共數據轉化為直覺可視化指標，加速管理層決策洞察。\nhttps://public.tableau.com/app/profile/.57334608/vizzes",
         "en": "Built interactive Tableau BI dashboards converting multidimensional operational and public datasets into clear KPI views for faster decision-making."
       },
       "highlights": [
@@ -229,8 +229,8 @@
         "url": "",
         "publicId": "",
         "alt": {
-          "zh-TW": "",
-          "en": ""
+          "zh-TW": "Tableau 決策數據儀表板開發",
+          "en": "Tableau Executive BI Dashboard"
         }
       }
     }
