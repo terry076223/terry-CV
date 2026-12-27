@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-27T14:09:19.154Z",
+  "updatedAt": "2026-12-27T14:16:27.663Z",
   "defaultLocale": "zh-TW",
   "supportedLocales": [
     "zh-TW",
@@ -119,6 +119,61 @@
     }
   },
   "projects": [
+    {
+      "id": "2fc7898a-c9c5-43e0-a6bd-348504a936f0",
+      "featured": false,
+      "order": 2,
+      "track": "fullstack-ai",
+      "name": {
+        "zh-TW": "AI_OCR 跨系統雙引擎智慧文件辨識平台",
+        "en": "AI_OCR: Cross-System Dual-Engine Document Recognition Platform"
+      },
+      "summary": {
+        "zh-TW": "專為多系統整合場景打造的智慧文件 OCR 平台。採用 Spring Boot 核心後端、Angular 管理後台與獨立 Python FastAPI AI 服務，並以地端 AnythingLLM 與雲端 Google Gemini 雙引擎進行文件辨識，可透過嵌入式元件整合至既有系統。",
+        "en": "An intelligent document OCR platform built for multi-system integration. It combines a Spring Boot core backend, an Angular admin console and a separate Python FastAPI AI service, with on-premises AnythingLLM and cloud-based Google Gemini as dual recognition engines, and can be embedded into existing systems as a component."
+      },
+      "highlights": [
+        {
+          "zh-TW": "三層分離與容器化架構：以 Spring Boot、Angular 與 Python FastAPI 分離權限治理與 AI 推論，支援 Docker Compose 部署",
+          "en": "Three-tier containerized architecture: Spring Boot, Angular and Python FastAPI separate access governance from AI inference, with Docker Compose deployment"
+        },
+        {
+          "zh-TW": "雙引擎智慧路由與備援機制：同時對接地端 AnythingLLM 與雲端 Google Gemini，可依系統個別控管出網授權並自動故障降級",
+          "en": "Dual-engine routing and failover: connects to on-premises AnythingLLM and cloud Google Gemini, with per-system outbound access control and automatic fallback"
+        },
+        {
+          "zh-TW": "無侵入可嵌入 Web Component：封裝 Shadow DOM 隔離的 <ai-ocr> 前端元件，支援圖片、多頁 PDF 及網頁攝影機即時擷取",
+          "en": "Non-intrusive Web Component: an <ai-ocr> element isolated with Shadow DOM, supporting images, multi-page PDFs and live webcam capture"
+        },
+        {
+          "zh-TW": "多租戶安全與動態契約治理：提供多系統與範本欄位／正規驗證管理、短效單次授權 Token 與動態 CORS 白名單",
+          "en": "Multi-tenant security and dynamic contracts: manages systems, template fields and regex validation, with short-lived single-use tokens and a dynamic CORS allowlist"
+        },
+        {
+          "zh-TW": "線上測試台與 Token 消耗儀表板：內建 Playground 線上實測流程與全系統 Token（輸入／輸出／思考）明細追蹤，支援多維篩選",
+          "en": "Playground and token dashboard: built-in online testing and system-wide token tracking (input / output / thinking) with multi-dimensional filters"
+        }
+      ],
+      "tech": [
+        "Spring Boot",
+        "Angular",
+        "Python",
+        "FastAPI",
+        "Docker",
+        "AnythingLLM",
+        "Google Gemini"
+      ],
+      "linkStatus": "private",
+      "linkUrl": "",
+      "image": {
+        "url": "",
+        "publicId": "",
+        "alt": {
+          "zh-TW": "AI_OCR 跨系統雙引擎智慧文件辨識平台",
+          "en": "AI_OCR: Cross-System Dual-Engine Document Recognition Platform"
+        }
+      }
+    },
     {
       "id": "37f9c044-4b97-484a-ae3f-a40bddcbdf23",
       "featured": false,
