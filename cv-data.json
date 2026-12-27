@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-26T15:30:00.000Z",
+  "updatedAt": "2026-12-27T07:52:10.696Z",
   "defaultLocale": "zh-TW",
   "supportedLocales": [
     "zh-TW",
@@ -119,6 +119,39 @@
     }
   },
   "projects": [
+    {
+      "id": "edc6c911-efae-4ccb-94cb-715eaefee0d9",
+      "featured": false,
+      "order": 1,
+      "track": "fullstack-ai",
+      "name": {
+        "zh-TW": "AA",
+        "en": ""
+      },
+      "summary": {
+        "zh-TW": "AAA",
+        "en": ""
+      },
+      "highlights": [
+        {
+          "zh-TW": "AA",
+          "en": ""
+        }
+      ],
+      "tech": [
+        "AA"
+      ],
+      "linkStatus": "private",
+      "linkUrl": "",
+      "image": {
+        "url": "https://res.cloudinary.com/zhmv5zmc/image/upload/v1798357749/terry-cv/project/khrz3u8bw9evctt6c8ah.png",
+        "publicId": "terry-cv/project/khrz3u8bw9evctt6c8ah",
+        "alt": {
+          "zh-TW": "AA",
+          "en": ""
+        }
+      }
+    },
     {
       "id": "3d51466a-d86b-414c-b873-f650389b11d7",
       "featured": true,
