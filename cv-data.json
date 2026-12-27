@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-27T08:00:18.727Z",
+  "updatedAt": "2026-12-27T08:11:01.139Z",
   "defaultLocale": "zh-TW",
   "supportedLocales": [
     "zh-TW",
@@ -830,6 +830,31 @@
     }
   ],
   "awards": [
+    {
+      "id": "e7d88b8e-0554-45b2-99ec-34dbbf6bde90",
+      "name": {
+        "zh-TW": "2026 新竹縣智慧沙盒創新計畫競賽－企業組「企業創新獎」銀獎",
+        "en": "2026 Hsinchu County Smart Sandbox Innovation Competition — Silver, Enterprise Innovation Award"
+      },
+      "issuer": {
+        "zh-TW": "新竹縣政府",
+        "en": "Hsinchu County Government"
+      },
+      "year": "2026",
+      "link": "",
+      "desc": {
+        "zh-TW": "代表台灣資服科技團隊參賽，以「青少年資源通報整合與風險預警平台」獲跨域創新領域企業組銀獎。提案以已上線的少年通報系統為基礎，規劃導入 AI 風險預警、智慧派案與處遇計畫生成，並整合七大機關資料，協助第一線人員及早關懷高風險少年。",
+        "en": "Won Silver in the enterprise category (cross-domain innovation) with the TIST team for a youth resource reporting and risk early-warning platform. Building on a live youth reporting system, the proposal adds AI risk alerts, smart case dispatch and intervention plan generation, integrating data from seven agencies."
+      },
+      "image": {
+        "url": "https://res.cloudinary.com/zhmv5zmc/image/upload/v1798359033/terry-cv/award/hy9dkbx5kzmg5qc3vawz.png",
+        "publicId": "terry-cv/award/hy9dkbx5kzmg5qc3vawz",
+        "alt": {
+          "zh-TW": "2026 新竹縣智慧沙盒創新計畫競賽－企業組「企業創新獎」銀獎",
+          "en": "2026 Hsinchu County Smart Sandbox Innovation Competition — Silver, Enterprise Innovation Award"
+        }
+      }
+    },
     {
       "id": "f5180d4a-fbea-48c0-adf9-2007002fa82d",
       "name": {
