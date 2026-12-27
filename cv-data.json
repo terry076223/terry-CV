@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-27T14:19:38.870Z",
+  "updatedAt": "2026-12-27T14:40:15.858Z",
   "defaultLocale": "zh-TW",
   "supportedLocales": [
     "zh-TW",
@@ -340,7 +340,7 @@
     {
       "id": "7285909c-4ef8-4356-9860-8a3befa6380d",
       "type": "Work",
-      "startDate": "",
+      "startDate": "2022-09",
       "endDate": "",
       "isCurrent": false,
       "periodNote": {
