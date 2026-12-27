@@ -1,138 +1,205 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>個人履歷展示 | 前台</title>
+  <title>劉昱宏 Terry Liu｜全端開發與 AI 應用工程師 × 數據分析師</title>
+  <meta name="description" content="專注於全端開發（Angular / Spring Boot / Linux 部署）與 AI 應用落地（Python / RAG / LangChain / Whisper），並具 8 年跨醫療、高教與企業之數據分析與 BI 視覺化實戰經驗。" />
+  <link rel="canonical" href="https://terry-cv.pages.dev/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="劉昱宏 Terry Liu｜全端開發與 AI 應用工程師 × 數據分析師" />
+  <meta property="og:description" content="專注於全端開發與 AI 應用落地，並具 8 年跨醫療、高教與企業之數據分析與 BI 視覺化實戰經驗。" />
+  <meta property="og:url" content="https://terry-cv.pages.dev/" />
+  <meta property="og:locale" content="zh_TW" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="劉昱宏 Terry Liu｜全端開發與 AI 應用工程師 × 數據分析師" />
+  <meta name="twitter:description" content="Fullstack &amp; AI Application Engineer with 8 years of Data Analytics &amp; BI experience." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles/styles.css" />
 </head>
 <body>
-  <div class="bg-grid"></div>
-  <header class="hero" id="top">
-    <nav class="nav">
-      <div class="logo">CV<span>Lab</span></div>
-      <ul class="nav-links">
-        <li><a href="#about">關於我</a></li>
-        <li><a href="#skills">技能</a></li>
-        <li><a href="#experience">經歷</a></li>
-        <li><a href="#achievements">課程/證照</a></li>
-        <li><a href="#projects">作品</a></li>
-        <li class="is-hidden"><a href="#contact">聯絡</a></li>
-        <li><button id="theme-toggle" class="btn ghost" type="button">切換主題</button></li>
+  <a class="skip-link" id="skip-link" href="#main-content">跳至主要內容</a>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <nav class="nav" aria-label="主要導覽">
+    <div class="nav-inner">
+      <a class="logo" href="#top" aria-label="Terry Liu 首頁">Terry<span>Liu</span></a>
+      <div class="nav-quick-controls">
+        <button id="lang-toggle" class="btn ghost btn-sm" type="button" aria-label="切換語言">EN</button>
+        <button id="theme-toggle" class="btn ghost btn-sm" type="button" aria-label="切換深淺主題">淺色</button>
+        <button id="nav-menu-toggle" class="btn ghost btn-sm nav-menu-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="展開選單">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <ul class="nav-links" id="nav-menu">
+        <li><a href="#projects" data-i18n="nav.projects">代表作</a></li>
+        <li><a href="#experience" data-i18n="nav.experience">經歷</a></li>
+        <li><a href="#skills" data-i18n="nav.skills">技能</a></li>
+        <li><a href="#achievements" data-i18n="nav.achievements">證照 / 獎項</a></li>
+        <li><a href="#about" data-i18n="nav.about">關於我</a></li>
+        <li><a href="#contact" data-i18n="nav.contact">聯絡</a></li>
       </ul>
-    </nav>
-    <div class="hero-content">
-      <div class="hero-text">
-        <p class="eyebrow">Tech Resume Prototype</p>
-        <h1 id="hero-name">Your Name</h1>
-        <p class="subtitle" id="hero-title">Fullstack Engineer</p>
-        <p class="intro" id="hero-intro">前台內容由 localStorage 動態讀取，示範資料在首次載入時自動建立。</p>
-        <div class="hero-actions">
-          <a class="btn primary" href="#projects">查看作品</a>
-          <button id="contact-btn-hero" class="btn ghost is-hidden" type="button">聯絡我</button>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="container">
+      <div class="print-contact-bar" id="print-contact-bar" aria-label="列印聯絡資訊"></div>
+
+      <div class="hero-content">
+        <div class="hero-text">
+          <p class="eyebrow" id="hero-primary-badge">主軸：全端開發 × AI 應用工程</p>
+          <h1 id="hero-name">劉昱宏 Terry Liu</h1>
+          <p class="subtitle" id="hero-title">全端開發 × AI 應用工程師</p>
+          <p class="intro" id="hero-intro"></p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#projects" id="hero-cta-projects">查看代表作</a>
+            <a class="btn ghost" href="#contact" id="hero-cta-contact">聯絡方式</a>
+            <button id="export-pdf-zh" class="btn ghost btn-print" type="button">匯出中文 PDF</button>
+            <button id="export-pdf-en" class="btn ghost btn-print" type="button">Export EN PDF</button>
+          </div>
+          <div class="hero-meta" id="hero-meta"></div>
         </div>
-        <div class="hero-meta" id="hero-meta"></div>
-      </div>
-      <div class="hero-visual">
-        <img id="hero-avatar" class="avatar" alt="avatar" />
-        <div class="card-stack">
-          <div class="mini-card">Data</div>
-          <div class="mini-card">RWD</div>
-          <div class="mini-card">UI</div>
+
+        <div class="hero-visual">
+          <div class="avatar-frame">
+            <img id="hero-avatar" class="avatar" width="216" height="216" alt="劉昱宏個人頭像" decoding="async" />
+          </div>
+          <div class="track-pills" id="hero-track-pills" aria-label="核心技術面向">
+            <span class="mini-card">Fullstack &amp; AI</span>
+            <span class="mini-card">RAG / LangChain</span>
+            <span class="mini-card">Data &amp; BI</span>
+          </div>
         </div>
       </div>
+
+      <div class="kpi-grid" id="hero-metrics" aria-label="量化實績"></div>
+      <div class="secondary-bridge card" id="secondary-bridge"></div>
     </div>
   </header>
 
-  <main>
-    <section id="about" class="section">
-      <div class="section-heading">
-        <p class="eyebrow">About</p>
-        <h2>關於我</h2>
+  <main id="main-content" tabindex="-1">
+    <div class="container">
+      <div id="loading-state" class="status-banner loading-banner" role="status" aria-live="polite">
+        <span class="spinner" aria-hidden="true"></span>
+        <span id="loading-text">正在載入履歷資料...</span>
       </div>
-      <div class="card" id="about-content"></div>
-    </section>
 
-    <section id="skills" class="section">
-      <div class="section-heading">
-        <p class="eyebrow">Skills</p>
-        <h2>技能樹</h2>
+      <div id="error-state" class="status-banner error-banner is-hidden" role="alert">
+        <div class="error-copy">
+          <h2 id="error-title">無法載入履歷資料</h2>
+          <p id="error-message">連線或資料格式發生異常，請稍後重試。</p>
+        </div>
+        <button id="retry-load-btn" class="btn primary" type="button">重新載入</button>
       </div>
-      <div class="skills-grid" id="skills-grid"></div>
-    </section>
 
-    <section id="experience" class="section">
-      <div class="section-heading">
-        <p class="eyebrow">Experience</p>
-        <h2>學歷與工作經歷</h2>
+      <div id="empty-global-state" class="status-banner empty-banner is-hidden" role="status">
+        <p id="empty-global-text">目前尚無公開履歷內容。</p>
       </div>
-      <h3>工作經歷</h3>
-      <div class="timeline" id="work-timeline"></div>
-      <h3>學歷</h3>
-      <div class="timeline" id="education-timeline"></div>
-    </section>
+    </div>
 
-    <section id="achievements" class="section">
-      <div class="section-heading">
-        <p class="eyebrow">Achievements</p>
-        <h2>課程 / 證照 / 獎狀</h2>
-      </div>
-      <h3>課程</h3>
-      <div class="grid" id="courses-grid"></div>
-      <h3>證照</h3>
-      <div class="grid" id="certificates-grid"></div>
-      <h3>獎狀 / 競賽</h3>
-      <div class="grid" id="awards-grid"></div>
-    </section>
-
-    <section id="projects" class="section">
-      <div class="section-heading">
-        <p class="eyebrow">Projects</p>
-        <h2>作品展示</h2>
-      </div>
-      <div class="grid" id="projects-grid"></div>
-    </section>
-
-    <section id="contact" class="section">
-      <div class="section-heading">
-        <p class="eyebrow">Contact</p>
-        <h2>聯絡方式</h2>
-      </div>
-      <div class="contact" id="contact-card"></div>
-    </section>
-
-    <!-- Contact Modal -->
-    <div id="contact-modal" class="modal is-hidden">
-      <div class="modal-overlay" id="modal-overlay"></div>
-      <div class="modal-content">
-        <button class="modal-close" id="modal-close">&times;</button>
-        <h2>聯絡我</h2>
-        <form id="contact-form" class="contact-form">
-          <div class="form-group">
-            <label for="contact-name">姓名</label>
-            <input type="text" id="contact-name" name="name" placeholder="請輸入您的姓名" required />
+    <div id="cv-sections" class="cv-sections">
+      <section id="projects" class="section">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow" data-i18n="section.projectsEyebrow">Featured Projects</p>
+            <h2 data-i18n="section.projectsTitle">精選代表作</h2>
           </div>
-          <div class="form-group">
-            <label for="contact-email">Email</label>
-            <input type="email" id="contact-email" name="email" placeholder="example@email.com" required />
+          <div class="project-filters" id="project-filters" role="group" aria-label="作品類別篩選">
+            <button type="button" class="filter-chip is-active" data-track-filter="all" aria-pressed="true" data-i18n="filter.all">全部作品</button>
+            <button type="button" class="filter-chip" data-track-filter="fullstack-ai" aria-pressed="false" data-i18n="filter.fullstackAi">全端與 AI 應用</button>
+            <button type="button" class="filter-chip" data-track-filter="data-bi" aria-pressed="false" data-i18n="filter.dataBi">數據分析 / BI</button>
           </div>
-          <div class="form-group">
-            <label for="contact-message">訊息內容</label>
-            <textarea id="contact-message" name="message" placeholder="請留下您的訊息..." rows="6" required></textarea>
+          <div class="grid projects-grid" id="projects-grid"></div>
+        </div>
+      </section>
+
+      <section id="experience" class="section">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow" data-i18n="section.experienceEyebrow">Experience &amp; Education</p>
+            <h2 data-i18n="section.experienceTitle">工作經歷與學歷</h2>
           </div>
-          <button type="submit" class="btn primary">送出</button>
-        </form>
-      </div>
+          <h3 class="subsection-title" data-i18n="section.workTitle">工作經歷</h3>
+          <div class="timeline" id="work-timeline"></div>
+          <h3 class="subsection-title subsection-gap" data-i18n="section.educationTitle">學歷</h3>
+          <div class="timeline" id="education-timeline"></div>
+        </div>
+      </section>
+
+      <section id="skills" class="section">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow" data-i18n="section.skillsEyebrow">Skills</p>
+            <h2 data-i18n="section.skillsTitle">技術能力與工具</h2>
+          </div>
+          <div class="skills-grid" id="skills-grid"></div>
+        </div>
+      </section>
+
+      <section id="achievements" class="section">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow" data-i18n="section.achievementsEyebrow">Certifications, Awards &amp; Courses</p>
+            <h2 data-i18n="section.achievementsTitle">證照 / 獎項 / 進修課程</h2>
+          </div>
+          <h3 class="subsection-title" data-i18n="section.certificatesTitle">專業證照</h3>
+          <div class="grid achievements-grid" id="certificates-grid"></div>
+          <h3 class="subsection-title subsection-gap" data-i18n="section.awardsTitle">競賽獎項與榮譽</h3>
+          <div class="grid achievements-grid" id="awards-grid"></div>
+          <h3 class="subsection-title subsection-gap" data-i18n="section.coursesTitle">專業進修課程</h3>
+          <div class="grid courses-grid" id="courses-grid"></div>
+        </div>
+      </section>
+
+      <section id="about" class="section">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow" data-i18n="section.aboutEyebrow">About</p>
+            <h2 data-i18n="section.aboutTitle">關於我</h2>
+          </div>
+          <div class="card about-card" id="about-content"></div>
+        </div>
+      </section>
+
+      <section id="contact" class="section">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow" data-i18n="section.contactEyebrow">Contact</p>
+            <h2 data-i18n="section.contactTitle">聯絡方式</h2>
+          </div>
+          <div class="contact" id="contact-card"></div>
+          <p id="copy-status" class="sr-live" role="status" aria-live="polite"></p>
+        </div>
+      </section>
     </div>
   </main>
 
+  <dialog id="image-lightbox" class="lightbox-dialog" aria-labelledby="lightbox-title">
+    <div class="lightbox-header">
+      <h2 id="lightbox-title" class="lightbox-title"></h2>
+      <button type="button" id="lightbox-close" class="btn ghost btn-sm lightbox-close" aria-label="關閉圖片預覽">✕</button>
+    </div>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" class="lightbox-img" alt="" />
+      <figcaption id="lightbox-caption" class="lightbox-caption"></figcaption>
+    </figure>
+  </dialog>
+
   <footer class="footer">
-    <div id="footer-name">© 2025</div>
-    <div class="footer-built">Built with HTML &amp; CSS</div>
+    <div class="container footer-inner">
+      <p id="footer-name">© 2026 劉昱宏 Terry Liu</p>
+      <div class="footer-actions">
+        <a href="#top" id="back-to-top-link">回到頂部</a>
+      </div>
+    </div>
   </footer>
 
   <script type="module" src="./scripts/main.js"></script>

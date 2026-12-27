@@ -1,10 +1,97 @@
 # 🔧 專案開發問題與解決方案
 
-本文檔記錄了 CV 網站專案開發過程中遇到的所有技術問題及其解決方案。
+> **版本說明（v2 安全升級註記）**：本檔案下方「問題 1–8」為 **v1 歷史排錯紀錄**（早期曾於瀏覽器 `localStorage` 儲存 GitHub PAT 與前端驗證），該做法已於 **v2 無伺服器安全架構**全面淘汰。最新部署與環境變數設定請直接參考下方「[v2 無伺服器安全架構部署指南](#v2-無伺服器安全架構部署指南cloudflare-pages-functions--cloudinary-100-免綁卡)」。
+
+本文檔記錄了 CV 網站專案開發過程中遇到的所有技術問題及其解決方案，以及 v2 無伺服器安全架構部署手冊。
 
 ---
 
-## 📋 問題總覽
+## v2 無伺服器安全架構部署指南（Cloudflare Pages Functions + Cloudinary 100% 免綁卡）
+
+本專案 v2 採用 **Cloudflare Pages + Pages Functions（Free，免綁卡）＋ Cloudinary（Free，免綁卡，Signed Direct Upload）＋ GitHub Contents API（後端代理寫入 `cv-data.json`）**。所有憑證一律存放於 Cloudflare Pages 加密環境變數，瀏覽器端零密碼、零 PAT、改採 `HttpOnly; Secure; SameSite=Strict` 簽章 Cookie（`__Host-cv_session`），並於 `functions/_middleware.js` 與 `_headers` 雙重落實安全標頭與敏感檔案阻擋。
+
+### 1. Cloudinary Free（免綁卡）與 Signed Upload Preset 設定
+
+1. 前往 `https://cloudinary.com/` 註冊免費帳號（可用 Email 或 GitHub 登入，**無須綁定信用卡**）。
+2. 登入後在 **Dashboard** 記錄三個設定值：`Cloud Name`、`API Key`、`API Secret`（**切勿貼進程式碼或版本控制**）。
+3. 前往 **Settings → Upload → Upload presets → Add upload preset**：
+   - **Preset name**：`terry-cv-signed`
+   - **Signing mode**：選擇 **Signed**（**務必選 Signed，不可選 Unsigned**，以防未授權上傳與配額濫用）
+   - **Asset folder**：`terry-cv`
+   - **Allowed formats**：`jpg,jpeg,png,webp`
+   - **Incoming Transformation**（建議）：`Limit` 寬高上限 `2048 x 2048`
+   - 儲存 Preset。
+4. 後端 `/api/media/sign` 固定採用 Cloudinary 預設 **SHA-1** 簽章，僅對 `{ folder, timestamp, upload_preset }` 三鍵依字母排序串接後附加 `CLOUDINARY_API_SECRET` 計算簽章，並限制單檔上限 `5 MB` 與 `image/jpeg`、`image/png`、`image/webp`。
+
+### 2. GitHub Fine-grained PAT（最小權限）設定
+
+1. 前往 GitHub → **Settings → Developer settings → Personal access tokens → Fine-grained tokens** → **Generate new token**。
+2. **Token name**：`terry-cv-pages-publisher`；**Expiration**：建議設定 `90 days`（到期前於 Cloudflare Dashboard 輪替即可）。
+3. **Repository access**：選擇 **Only select repositories** → 僅勾選 `terry076223/terry-CV`。
+4. **Repository permissions**：僅將 **Contents** 設為 **Read and write**，其餘權限一律保持 `No access`。
+5. 產生 Token 後僅貼入 Cloudflare Pages 加密環境變數 `GITHUB_TOKEN`，絕不寫入程式碼或瀏覽器儲存空間。
+
+### 3. 本機產生 `SESSION_SECRET` 與 `ADMIN_PASSWORD_HASH`
+
+於本機安全終端機（Node.js ≥ 18 / PowerShell）執行以下指令。
+
+> **Cloudflare `workerd` 硬限制提醒**：Cloudflare Pages Functions 執行環境（`workerd`）對 Web Crypto `PBKDF2` 的迭代上限為 **`100,000` 次**（超過會於正式環境觸發 `NotSupportedError` 並被後端主動拒絕）。因此迭代次數**必須固定為 `100000`**，並搭配 ≥ 16 字元的高強度全新密碼（切勿沿用任何舊版原型密碼）。
+
+```powershell
+# 1) 產生 32-byte 隨機 SESSION_SECRET（64 字元 Hex）
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+
+# 2) 安全輸入新密碼（不回顯、不留指令歷史）並產生 PBKDF2-HMAC-SHA256 (100,000 次) 雜湊
+$secure = Read-Host -AsSecureString "請輸入新後台高強度密碼（至少 16 字元）"
+$bstr = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($secure)
+try {
+  $env:NEW_ADMIN_PWD = [Runtime.InteropServices.Marshal]::PtrToStringAuto($bstr)
+  node -e "const c=require('crypto'),s=c.randomBytes(16),dk=c.pbkdf2Sync(process.env.NEW_ADMIN_PWD,s,100000,32,'sha256');console.log('pbkdf2_sha256$100000$'+s.toString('base64')+'$'+dk.toString('base64'))"
+} finally {
+  Remove-Item Env:NEW_ADMIN_PWD -ErrorAction SilentlyContinue
+  [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($bstr)
+}
+```
+
+### 4. Cloudflare Pages 環境變數設定表（共 14 個必設項目）
+
+前往 Cloudflare Dashboard → **Workers & Pages** → 選擇專案 → **Settings → Environment variables**（Production 與 Preview 皆須設定；凡標註 **Secret (Encrypt)** 者務必勾選加密）：
+
+| 序號 | 變數名稱 | 類型 | 格式範例（勿填真實密鑰於文件） | 說明 |
+|---|---|---|---|---|
+| 1 | `ADMIN_USERNAME` | Plaintext / Secret | `terry-admin` | 後台登入帳號 |
+| 2 | `ADMIN_PASSWORD_HASH` | **Secret (Encrypt)** | `pbkdf2_sha256$100000$<b64_salt>$<b64_dk>` | 步驟 3 產生之 100,000 次 PBKDF2-SHA256 雜湊 |
+| 3 | `SESSION_SECRET` | **Secret (Encrypt)** | `<64字元hex>` | 步驟 3 產生之 HMAC-SHA256 Cookie 簽章密鑰 |
+| 4 | `SESSION_VERSION` | Plaintext | `1` | Session 版本號（遞增即強制全體登出） |
+| 5 | `GITHUB_TOKEN` | **Secret (Encrypt)** | `github_pat_...` | 步驟 2 產生之 Fine-grained PAT |
+| 6 | `GITHUB_OWNER` | Plaintext | `terry076223` | GitHub 帳號／組織名稱 |
+| 7 | `GITHUB_REPO` | Plaintext | `terry-CV` | GitHub Repository 名稱 |
+| 8 | `GITHUB_BRANCH` | Plaintext | `main` | 目標發佈分支 |
+| 9 | `GITHUB_DATA_PATH` | Plaintext | `cv-data.json` | 履歷 JSON 檔案路徑 |
+| 10 | `CLOUDINARY_CLOUD_NAME` | Plaintext | `your-cloud-name` | Cloudinary Cloud Name |
+| 11 | `CLOUDINARY_API_KEY` | Plaintext | `123456789012345` | Cloudinary API Key |
+| 12 | `CLOUDINARY_API_SECRET` | **Secret (Encrypt)** | `<cloudinary-api-secret>` | Cloudinary API Secret（僅後端簽章使用） |
+| 13 | `CLOUDINARY_SIGNED_PRESET` | Plaintext | `terry-cv-signed` | 步驟 1 建立之 Signed Upload Preset |
+| 14 | `CLOUDINARY_UPLOAD_FOLDER` | Plaintext | `terry-cv` | Cloudinary 上傳根資料夾 |
+
+> **可選變數**：若綁定自訂網域並需要額外允許特定同站來源，可另設 `ALLOWED_ORIGIN`（逗號分隔完整 Origin，如 `https://cv.example.com`）；預設會自動比對請求本身的 `URL.origin`。設定完成後請觸發一次 **Redeploy**，Cloudflare Pages 會自動啟用 `functions/` 內的所有 `/api/*` 路由與 `_middleware.js`。
+
+### 5. 緊急全體登出與異常回復（Rollback）
+
+#### (1) 緊急全體登出（瞬間作廢所有既有 Cookie）
+1. 進入 Cloudflare Pages → **Settings → Environment variables**。
+2. 將 `SESSION_VERSION` 遞增（例如從 `1` 改為 `2`），或直接更換新的 `SESSION_SECRET`。
+3. 觸發一次 **Redeploy**，部署生效後所有既有 `__Host-cv_session` Cookie 將立即驗簽失效並回傳 `401 UNAUTHORIZED`。
+4. 若懷疑憑證外洩，同步至 GitHub 撤銷並重發 Fine-grained PAT、至 Cloudinary 旋轉 API Secret、並以步驟 3 重新產生 `ADMIN_PASSWORD_HASH`。
+
+#### (2) 部署與資料 Rollback
+- **最速回復（< 1 分鐘）**：前往 Cloudflare Pages → **Deployments** → 選擇前一個穩定版本，點擊 **Rollback to this deployment**。
+- **程式碼回退**：使用 `git revert <commit>` 推回 `main`（避免 `push --force`，保留完整審計軌跡）。
+- **資料回復**：每次透過 `/api/cv` 發佈都會在 GitHub 產生獨立 Commit，可直接還原 `cv-data.json` 至任意歷史版本；圖床採非破壞性原則（不自動刪除 Cloudinary 舊圖），回退資料時舊圖連結仍維持有效。
+
+---
+
+## 📋 v1 歷史問題總覽（封存參考）
 
 1. [跨瀏覽器/跨設備資料不同步](#問題-1跨瀏覽器跨設備資料不同步)
 2. [GitHub Token 儲存位置不一致](#問題-2github-token-儲存位置不一致)
@@ -676,6 +763,6 @@ jsDelivr CDN (全球分發)
 
 ---
 
-**文檔版本**: v1.0.0  
-**最後更新**: 2026-01-31  
-**維護者**: GitHub Copilot  
+**文檔版本**: v2.0.0  
+**最後更新**: 2026-12-26  
+**維護者**: Terry CV Maintenance Team

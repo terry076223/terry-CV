@@ -1,408 +1,1084 @@
 {
-  "profile": {
-    "name": "劉昱宏 Terry Liu",
-    "title": "數據分析師（具前後端協作能力）",
-    "location": "Taiwan",
-    "email": "terry780918@gmail.com",
-    "phone": "0934076223",
-    "links": [
-      {
-        "label": "GitHub",
-        "href": "https://github.com/",
-        "icon": "fa-brands fa-github"
-      },
-      {
-        "label": "LinkedIn",
-        "href": "https://www.linkedin.com",
-        "icon": "fa-brands fa-linkedin"
-      }
-    ],
-    "heroDescription": "東海大學統計研究所畢，熟悉 Python / SAS / R，\n具備前端 Angular 與後端 Spring Boot 協作與資料流設計能力。",
-    "aboutDescription": "我是一名專注於 全端開發實務 與 AI 應用學習 的工程師。我享受將技術落實於解決實際問題的過程，並在團隊中擔任靈活的技術支援角色。具備良好的適應力，曾於專案需要時主動協助 SA（系統分析） 與 PM（專案管理） 的行政與協調工作，確保團隊開發流程順暢。",
-    "avatarPath": "https://cdn.jsdelivr.net/gh/terry076223/terry-CV@main/assets/images/1769839303183-615AC6D3-DC86-4B9C-ACC2-6766C6BB3B4E.jpeg"
+  "schemaVersion": 2,
+  "updatedAt": "2026-12-26T15:30:00.000Z",
+  "defaultLocale": "zh-TW",
+  "supportedLocales": [
+    "zh-TW",
+    "en"
+  ],
+  "seo": {
+    "siteTitle": {
+      "zh-TW": "劉昱宏 Terry Liu｜全端開發與 AI 應用工程師 × 數據分析師",
+      "en": "Terry Liu | Fullstack & AI Application Engineer × Data Analyst"
+    },
+    "description": {
+      "zh-TW": "專注於全端開發（Angular / Spring Boot / Linux 部署）與 AI 應用落地（Python / RAG / LangChain / Whisper），並具 8 年跨醫療、高教與企業之數據分析與 BI 視覺化實戰經驗。",
+      "en": "Fullstack & AI Application Engineer (Angular, Spring Boot, Python, RAG, LangChain, Whisper, Linux) with 8 years of healthcare, higher-education, and enterprise Data Analytics & BI visualization experience."
+    },
+    "ogImage": ""
   },
+  "profile": {
+    "name": {
+      "zh-TW": "劉昱宏 Terry Liu",
+      "en": "Terry Liu (Yu-Hung Liu)"
+    },
+    "initials": "TL",
+    "location": {
+      "zh-TW": "台灣",
+      "en": "Taiwan"
+    },
+    "avatar": {
+      "url": "",
+      "publicId": "",
+      "alt": {
+        "zh-TW": "劉昱宏個人頭像",
+        "en": "Portrait of Terry Liu"
+      }
+    },
+    "positioning": {
+      "primaryTrack": "fullstack-ai",
+      "primaryBadge": {
+        "zh-TW": "主軸：全端開發 × AI 應用工程",
+        "en": "Primary: Fullstack & AI Application Engineering"
+      },
+      "headline": {
+        "zh-TW": "全端開發 × AI 應用工程師",
+        "en": "Fullstack & AI Application Engineer"
+      },
+      "heroSummary": {
+        "zh-TW": "專注於全端系統開發（Angular / Spring Boot / SQL / Linux 部署）與 AI 應用落地（Python / RAG / LangChain / Whisper 自動化流程），熟悉跨職能 SA 系統分析與 PM 專案協作；同時擁有東海大學統計碩士與 8 年跨醫療、高教及企業之數據分析與 BI 實戰底蘊。",
+        "en": "Focused on fullstack web engineering (Angular, Spring Boot, SQL, Linux deployment) and practical AI applications (Python, RAG, LangChain, Whisper automation), experienced in cross-functional SA and PM delivery—backed by an M.S. in Statistics and 8 years of Data Analytics & BI execution."
+      },
+      "secondaryTrack": "data-bi",
+      "secondaryBridge": {
+        "label": {
+          "zh-TW": "次軸專長：數據分析 × BI 商業智慧",
+          "en": "Secondary Track: Data Analytics & BI"
+        },
+        "summary": {
+          "zh-TW": "累積 8 年跨醫療、高教與企業實戰：完成近 190 萬筆學習行為預測建模（AUC 0.84）、新生預警機制提升課程及格率 +4%，並榮獲高公局 ETC 大數據視覺化競賽全國第 2 名。",
+          "en": "8 years across healthcare, academia, and enterprise analytics: 1.9M+ learning-log predictive modeling (AUC 0.84), +4% course pass rate via freshman early warning, and 2nd Place in the National ETC Big Data Visualization Contest."
+        },
+        "targetAnchor": "#experience"
+      },
+      "metrics": [
+        {
+          "id": "m-records",
+          "value": {
+            "zh-TW": "190萬+",
+            "en": "1.9M+"
+          },
+          "label": {
+            "zh-TW": "學習行為大數據建模（AUC 0.84）",
+            "en": "Learning logs modeled (AUC 0.84)"
+          }
+        },
+        {
+          "id": "m-retention",
+          "value": {
+            "zh-TW": "+4%",
+            "en": "+4%"
+          },
+          "label": {
+            "zh-TW": "新生預警機制提升課程及格率（2,100+ 人）",
+            "en": "Course pass rate lift (2,100+ students)"
+          }
+        },
+        {
+          "id": "m-years",
+          "value": {
+            "zh-TW": "8 年",
+            "en": "8 Yrs"
+          },
+          "label": {
+            "zh-TW": "跨醫療／高教／企業全端與數據專案經驗",
+            "en": "Healthcare, academia & enterprise delivery"
+          }
+        },
+        {
+          "id": "m-award",
+          "value": {
+            "zh-TW": "全國第 2 名",
+            "en": "2nd Place"
+          },
+          "label": {
+            "zh-TW": "高公局 ETC 大數據視覺化競賽",
+            "en": "National ETC Big Data Visualization Contest"
+          }
+        }
+      ]
+    },
+    "about": {
+      "zh-TW": "我是一名專注於全端開發實務與 AI 應用落地的工程師，並兼具統計學理與 8 年跨醫療、高教及企業數據分析實戰背景。\n我享受將技術轉化為可運作系統以解決真實業務問題的過程，涵蓋需求訪談、資料流與 RESTful API 設計、Python 自動化與 AI 應用（RAG / LangChain / Whisper）以及 Linux 環境部署。於大型專案推進期間，曾主動支援 SA（系統分析）與 PM（專案管理）的規格整理與跨部門協調，確保研發交付順暢落地。",
+      "en": "I am an engineer dedicated to fullstack software delivery and practical AI applications, supported by an M.S. in Statistics and 8 years of data analytics experience across healthcare, higher education, and enterprise teams.\nI enjoy turning complex business problems into reliable systems—spanning requirement discovery, data flow and RESTful API integration, Python automation and AI workflows (RAG, LangChain, Whisper), and Linux deployment. On enterprise projects, I also step in to support SA (System Analysis) and PM coordination so engineering and business stakeholders stay aligned from scoping to launch."
+    },
+    "contact": {
+      "email": "terry780918@gmail.com",
+      "github": "",
+      "linkedin": ""
+    }
+  },
+  "projects": [
+    {
+      "id": "3d51466a-d86b-414c-b873-f650389b11d7",
+      "featured": true,
+      "order": 1,
+      "track": "fullstack-ai",
+      "name": {
+        "zh-TW": "政府標案商機自動監測系統",
+        "en": "Automated Government Tender Monitoring System"
+      },
+      "summary": {
+        "zh-TW": "導入政府公開招標網站每日自動抓取與關鍵字篩選機制，並於 Linux 環境自動化部署運作，協助業務團隊快速鎖定高轉化潛力標案，成功贏得「台北市銀髮族計畫」。",
+        "en": "Designed and deployed an automated daily Python scraping and keyword-filtering pipeline on Linux to monitor public government tenders, helping the business unit win the Taipei City Senior Care Program contract."
+      },
+      "highlights": [
+        {
+          "zh-TW": "每日自動排程抓取公開招標資訊，大幅提升商機情資蒐集效率",
+          "en": "Automated daily tender ingestion and notification pipeline on Linux"
+        },
+        {
+          "zh-TW": "建立精準關鍵字篩選策略，有效過濾並整理高轉化潛力標案",
+          "en": "Precision keyword filtering to surface high-conversion opportunities"
+        },
+        {
+          "zh-TW": "直接轉化業務成果，協助團隊贏得「台北市銀髮族計畫」",
+          "en": "Directly contributed to winning the Taipei City Senior Care Program bid"
+        }
+      ],
+      "tech": [
+        "Python",
+        "Web Scraping",
+        "Linux"
+      ],
+      "linkStatus": "private",
+      "linkUrl": "",
+      "image": {
+        "url": "",
+        "publicId": "",
+        "alt": {
+          "zh-TW": "",
+          "en": ""
+        }
+      }
+    },
+    {
+      "id": "10d831ff-805e-474d-83af-c47c8246706f",
+      "featured": true,
+      "order": 2,
+      "track": "fullstack-ai",
+      "name": {
+        "zh-TW": "台灣流行音樂 AI RAG 問答原型",
+        "en": "Taiwanese Pop Music AI RAG Q&A Prototype"
+      },
+      "summary": {
+        "zh-TW": "結合 Python、SQL 與 RAG 檢索增強生成架構，打造可查詢台灣不同年代歌手、歌詞並支援互動猜歌回覆的領域知識問答原型。",
+        "en": "Built a Retrieval-Augmented Generation (RAG) prototype using Python and SQL to answer queries on Taiwanese singers and lyrics across eras, including an interactive song-guessing mode."
+      },
+      "highlights": [
+        {
+          "zh-TW": "整合結構化 SQL 曲庫資料與語意檢索流程，提升回覆準確度",
+          "en": "Combined structured SQL catalog lookup with semantic retrieval for grounded answers"
+        },
+        {
+          "zh-TW": "支援跨年代歌手資訊問答與互動式猜歌體驗",
+          "en": "Supports multi-era artist Q&A and interactive lyric-based song guessing"
+        }
+      ],
+      "tech": [
+        "Python",
+        "SQL",
+        "RAG"
+      ],
+      "linkStatus": "pending",
+      "linkUrl": "",
+      "image": {
+        "url": "",
+        "publicId": "",
+        "alt": {
+          "zh-TW": "",
+          "en": ""
+        }
+      }
+    },
+    {
+      "id": "11541f50-a17e-4a95-a8f4-ab383f2ac80e",
+      "featured": true,
+      "order": 3,
+      "track": "fullstack-ai",
+      "name": {
+        "zh-TW": "Whisper 長音檔切片語音轉文字流程",
+        "en": "Whisper Chunked Speech-to-Text Pipeline"
+      },
+      "summary": {
+        "zh-TW": "實作長音檔自動切塊流程，批次送入 Whisper 模型進行語音辨識，再將內容組合為完整逐字稿，解決單次長音檔推論限制。",
+        "en": "Engineered a Python audio-chunking pipeline feeding segmented recordings into Whisper and reassembling coherent full transcripts without hitting single-pass length limits."
+      },
+      "highlights": [
+        {
+          "zh-TW": "自動化音訊切片與批次推論，降低長音檔記憶體與超時風險",
+          "en": "Automated audio segmentation and batch transcription for long recordings"
+        },
+        {
+          "zh-TW": "再將內容組合為連貫文字輸出，利於後續會議紀錄或摘要應用",
+          "en": "Seamless transcript reassembly ready for downstream summarization"
+        }
+      ],
+      "tech": [
+        "Python",
+        "Whisper"
+      ],
+      "linkStatus": "pending",
+      "linkUrl": "",
+      "image": {
+        "url": "",
+        "publicId": "",
+        "alt": {
+          "zh-TW": "",
+          "en": ""
+        }
+      }
+    },
+    {
+      "id": "e6f8b911-afb1-4bac-a916-db47bcd4f00c",
+      "featured": false,
+      "order": 4,
+      "track": "fullstack-ai",
+      "name": {
+        "zh-TW": "LangChain 文章自動化整理工具",
+        "en": "LangChain Automated Article Summarizer"
+      },
+      "summary": {
+        "zh-TW": "運用 Python 與 LangChain 串接大型語言模型，將長篇文章自動進行結構化摘要、重點擷取與分類整理。",
+        "en": "Developed a Python and LangChain workflow to automate structured summarization, key-point extraction, and topic organization for long-form articles."
+      },
+      "highlights": [
+        {
+          "zh-TW": "以模組化 Prompt Chain 產出一致格式的重點整理",
+          "en": "Modular prompt chaining for consistent structured article digests"
+        }
+      ],
+      "tech": [
+        "Python",
+        "LangChain"
+      ],
+      "linkStatus": "pending",
+      "linkUrl": "",
+      "image": {
+        "url": "",
+        "publicId": "",
+        "alt": {
+          "zh-TW": "",
+          "en": ""
+        }
+      }
+    },
+    {
+      "id": "c4015bf9-a85a-433c-b86e-63b34bae360a",
+      "featured": false,
+      "order": 5,
+      "track": "data-bi",
+      "name": {
+        "zh-TW": "Tableau 決策數據儀表板開發",
+        "en": "Tableau Executive BI Dashboard"
+      },
+      "summary": {
+        "zh-TW": "設計與建置互動式 Tableau 數據儀表板，將多維度營運與公共數據轉化為直覺可視化指標，加速管理層決策洞察。",
+        "en": "Built interactive Tableau BI dashboards converting multidimensional operational and public datasets into clear KPI views for faster decision-making."
+      },
+      "highlights": [
+        {
+          "zh-TW": "整合多維篩選與指標聯動視覺化，縮短報表判讀時間",
+          "en": "Interactive drill-down filters and linked KPI charts for rapid analysis"
+        }
+      ],
+      "tech": [
+        "Tableau",
+        "BI Visualization"
+      ],
+      "linkStatus": "private",
+      "linkUrl": "",
+      "image": {
+        "url": "",
+        "publicId": "",
+        "alt": {
+          "zh-TW": "",
+          "en": ""
+        }
+      }
+    },
+    {
+      "id": "3cac32e7-2bd1-4e55-8870-aab28a19a967",
+      "featured": false,
+      "order": 6,
+      "track": "fullstack-ai",
+      "name": {
+        "zh-TW": "客製化家庭影像辨識實作",
+        "en": "Custom Family Image Recognition Prototype"
+      },
+      "summary": {
+        "zh-TW": "基於 Python 進行影像辨識模型訓練與測試，實作個人化家庭成員辨識功能原型，驗證端到端資料標註與推論流程。",
+        "en": "Built a Python computer-vision prototype for personalized family-member recognition, validating end-to-end dataset labeling, training, and inference."
+      },
+      "highlights": [
+        {
+          "zh-TW": "完成自建樣本前處理、模型微調與本地推論驗證",
+          "en": "End-to-end custom dataset preprocessing, fine-tuning, and local inference"
+        }
+      ],
+      "tech": [
+        "Python",
+        "Computer Vision"
+      ],
+      "linkStatus": "pending",
+      "linkUrl": "",
+      "image": {
+        "url": "",
+        "publicId": "",
+        "alt": {
+          "zh-TW": "",
+          "en": ""
+        }
+      }
+    }
+  ],
+  "experience": [
+    {
+      "id": "7285909c-4ef8-4356-9860-8a3befa6380d",
+      "type": "Work",
+      "startDate": "",
+      "endDate": "",
+      "isCurrent": false,
+      "periodNote": {
+        "zh-TW": "3 年（待補確切起訖年月）",
+        "en": "3 yrs (exact months pending)"
+      },
+      "company": {
+        "zh-TW": "精誠集團子公司台灣資服（TIST）",
+        "en": "TIST (SYSTEX Group Subsidiary)"
+      },
+      "role": {
+        "zh-TW": "數據分析師／全端與 AI 應用協作",
+        "en": "Data Analyst / Fullstack & AI Collaboration"
+      },
+      "summary": {
+        "zh-TW": "【技術開發與環境部署】\n參與前端、後端及資料庫系統開發，具備 Linux 環境部署與 Git 團隊版本控管協作經驗；專案推進期間主動支援 SA（系統分析）與 PM（專案管理），確保技術規格與業務邏輯精準對接。\n\n【大型專案實績】\n參與「石化企業數據戰情室」RFP 規劃與「新竹縣社政數據儀表板」建置；獨立開發「政府標案商機自動監測系統」，協助公司贏得「台北市銀髮族計畫」。\n\n【個人榮譽與 AI 實戰】\n獲推薦評選為「年度貢獻工程師」；入選公司 AI 核心團隊並於集團 AI 競賽獲第 9 名；撰寫 AI 應用專文榮獲「學習優作獎」。",
+        "en": "Engineering & Deployment: Contributed to frontend, backend, and database development with Linux deployment and Git team workflows; proactively supported SA (System Analysis) and PM coordination to align technical specs with business requirements.\n\nEnterprise Delivery: Contributed to the Petrochemical Enterprise Data War-Room RFP architecture and the Hsinchu County Social-Welfare Data Dashboard; independently built the Automated Government Tender Monitoring System that helped win the Taipei City Senior Care Program.\n\nRecognition & AI Practice: Selected as Annual Contributing Engineer, joined the company AI Core Team (9th place in the SYSTEX Group AI Competition), and received the Learning Excellence Award for AI technical articles."
+      },
+      "highlights": [
+        {
+          "zh-TW": "全端協作與 Linux 部署，並支援 SA 規格設計與 PM 專案協調",
+          "en": "Fullstack & Linux deployment plus cross-functional SA/PM support"
+        },
+        {
+          "zh-TW": "參與「石化企業數據戰情室」RFP 規格規劃與「新竹縣社政數據儀表板」建置",
+          "en": "Petrochemical Data War-Room RFP scoping and Hsinchu County BI Dashboard"
+        },
+        {
+          "zh-TW": "獨立開發標案自動監測系統助力取得「台北市銀髮族計畫」，獲選「年度貢獻工程師」",
+          "en": "Built tender monitoring pipeline winning Taipei Senior Care bid; named Annual Contributing Engineer"
+        }
+      ],
+      "order": 1
+    },
+    {
+      "id": "9a46aed4-c267-48be-aaeb-86b929bb4390",
+      "type": "Work",
+      "startDate": "",
+      "endDate": "",
+      "isCurrent": false,
+      "periodNote": {
+        "zh-TW": "4 年（待補確切起訖年月）",
+        "en": "4 yrs (exact months pending)"
+      },
+      "company": {
+        "zh-TW": "國立雲林科技大學",
+        "en": "National Yunlin University of Science and Technology (NYUST)"
+      },
+      "role": {
+        "zh-TW": "專案助理／資料分析",
+        "en": "Project Assistant / Data Analytics"
+      },
+      "summary": {
+        "zh-TW": "主導校務大數據預測建模、學生學習風險預警與高教深耕計畫推動，將統計建模與資料視覺化落實為實際教學介入與決策依據。",
+        "en": "Led institutional big-data modeling, student learning-risk early warning, and Higher Education Sprout Project execution, translating statistical models and BI visuals into measurable academic interventions."
+      },
+      "highlights": [
+        {
+          "zh-TW": "CART 決策樹分析 2,100+ 名新生修課資料，導入補強機制使課程及格率提升 4% 以上",
+          "en": "CART decision tree on 2,100+ freshmen lifted course pass rates by 4%+ via early intervention"
+        },
+        {
+          "zh-TW": "整合 UCAN 職業興趣與校務資料（3,145 名學生、97 門課程）建置 PDCA 成績預測模型",
+          "en": "Built PDCA grade-prediction models across 3,145 students and 97 courses using UCAN & campus data"
+        },
+        {
+          "zh-TW": "分析近 190 萬筆學習平台行為資料，建立特徵與預測模型達 AUC 0.84",
+          "en": "Modeled 1.9M+ LMS behavioral records achieving 0.84 AUC to optimize course design"
+        },
+        {
+          "zh-TW": "以 Tableau 視覺化交通與環境資料，獲高公局 ETC 大數據視覺化競賽全國第 2 名",
+          "en": "Won 2nd Place in the National ETC Big Data Visualization Contest using Tableau"
+        }
+      ],
+      "order": 2
+    },
+    {
+      "id": "d78edf46-759d-4eb9-80a1-c21870306728",
+      "type": "Work",
+      "startDate": "",
+      "endDate": "",
+      "isCurrent": false,
+      "periodNote": {
+        "zh-TW": "1 年（待補確切起訖年月）",
+        "en": "1 yr (exact months pending)"
+      },
+      "company": {
+        "zh-TW": "中山醫學大學",
+        "en": "Chung Shan Medical University"
+      },
+      "role": {
+        "zh-TW": "碩士級研究助理／資料分析",
+        "en": "Graduate Research Assistant / Data Analytics"
+      },
+      "summary": {
+        "zh-TW": "參與衛生福利部國民健康署「先天缺陷流行病學暨監測指標」研究計畫，累積跨大型醫療資料庫整合、資料品質稽核與政策導向統計分析實務。",
+        "en": "Served as a graduate research assistant on a Ministry of Health and Welfare project on congenital anomaly epidemiology and surveillance indicators, gaining hands-on experience with large-scale healthcare data linkage and policy evaluation."
+      },
+      "highlights": [
+        {
+          "zh-TW": "整合全民健保資料庫、出生通報檔與戶政資料，建立先天缺陷資料庫與發生率監測指標",
+          "en": "Linked National Health Insurance, birth registry, and household data to build surveillance indicators"
+        },
+        {
+          "zh-TW": "評估通報代碼更新前後之資料登錄完整性、正確性與醫療院所臨床作業影響",
+          "en": "Audited data completeness/accuracy before and after coding updates and surveyed clinical workflows"
+        },
+        {
+          "zh-TW": "參考國內外監測系統評價工具，完成我國先天缺陷監測機制整體評估",
+          "en": "Evaluated national surveillance effectiveness against international assessment frameworks"
+        }
+      ],
+      "order": 3
+    },
+    {
+      "id": "0105d3b7-ce27-4396-878d-f14b30571684",
+      "type": "Education",
+      "startDate": "2013-09",
+      "endDate": "2015-06",
+      "isCurrent": false,
+      "periodNote": {
+        "zh-TW": "最高學歷 · 2013/09 – 2015/06",
+        "en": "Highest Degree · 2013/09 – 2015/06"
+      },
+      "company": {
+        "zh-TW": "東海大學 統計研究所",
+        "en": "Tunghai University — Graduate Institute of Statistics"
+      },
+      "role": {
+        "zh-TW": "碩士",
+        "en": "Master of Science (M.S.)"
+      },
+      "summary": {
+        "zh-TW": "專攻統計建模、推論方法與資料分析應用。",
+        "en": "Focused on statistical modeling, inference methods, and applied data analytics."
+      },
+      "highlights": [],
+      "order": 1
+    },
+    {
+      "id": "549e31b5-df70-47ef-96da-59da2189cca5",
+      "type": "Education",
+      "startDate": "2008-09",
+      "endDate": "2013-06",
+      "isCurrent": false,
+      "periodNote": {
+        "zh-TW": "2008/09 – 2013/06",
+        "en": "2008/09 – 2013/06"
+      },
+      "company": {
+        "zh-TW": "東海大學 統計學系",
+        "en": "Tunghai University — Department of Statistics"
+      },
+      "role": {
+        "zh-TW": "學士",
+        "en": "Bachelor of Science (B.S.)"
+      },
+      "summary": {
+        "zh-TW": "建立紮實的統計理論與資料分析基礎。",
+        "en": "Built a strong foundation in statistical theory and quantitative data analysis."
+      },
+      "highlights": [],
+      "order": 2
+    },
+    {
+      "id": "47f84254-1310-4f93-972a-3984648750c5",
+      "type": "Education",
+      "startDate": "2005-09",
+      "endDate": "2008-06",
+      "isCurrent": false,
+      "periodNote": {
+        "zh-TW": "2005/09 – 2008/06",
+        "en": "2005/09 – 2008/06"
+      },
+      "company": {
+        "zh-TW": "私立正心高級中學",
+        "en": "Sacred Hearts High School"
+      },
+      "role": {
+        "zh-TW": "高中",
+        "en": "Senior High School"
+      },
+      "summary": {
+        "zh-TW": "",
+        "en": ""
+      },
+      "highlights": [],
+      "order": 3
+    },
+    {
+      "id": "1f573967-a7e3-4b88-87e7-7bc6c442676c",
+      "type": "Education",
+      "startDate": "2002-09",
+      "endDate": "2005-06",
+      "isCurrent": false,
+      "periodNote": {
+        "zh-TW": "2002/09 – 2005/06",
+        "en": "2002/09 – 2005/06"
+      },
+      "company": {
+        "zh-TW": "私立正心高級中學",
+        "en": "Sacred Hearts Junior High School"
+      },
+      "role": {
+        "zh-TW": "國中",
+        "en": "Junior High School"
+      },
+      "summary": {
+        "zh-TW": "",
+        "en": ""
+      },
+      "highlights": [],
+      "order": 4
+    }
+  ],
   "skills": [
     {
-      "id": "646cf7f4-f179-474c-97d1-046312d17a1a",
-      "name": "資料分析",
+      "id": "065e255d-70e9-48db-857a-3d3d38421d7d",
+      "track": "fullstack-ai",
+      "order": 1,
+      "name": {
+        "zh-TW": "AI 應用與框架",
+        "en": "AI Engineering & Frameworks"
+      },
       "items": [
         {
-          "name": "Python",
-          "level": "熟練"
+          "name": "RAG",
+          "levelKey": "advanced"
         },
         {
-          "name": "SAS",
-          "level": "熟練"
+          "name": "LangChain",
+          "levelKey": "advanced"
         },
         {
-          "name": "R",
-          "level": "入門"
-        },
-        {
-          "name": "SPSS",
-          "level": "熟練"
-        },
-        {
-          "name": "統計建模",
-          "level": "進階"
-        }
-      ]
-    },
-    {
-      "id": "17f8dcd2-6a34-42f8-a419-c9956e651dd9",
-      "name": "前端協作",
-      "items": [
-        {
-          "name": "Angular",
-          "level": "入門"
-        },
-        {
-          "name": "UI/UX 觀念",
-          "level": "入門"
-        }
-      ]
-    },
-    {
-      "id": "25b87453-765b-44a3-b7c5-a0f14caa7af6",
-      "name": "後端協作",
-      "items": [
-        {
-          "name": "Spring Boot",
-          "level": "入門"
-        },
-        {
-          "name": "RESTful API",
-          "level": "入門"
-        },
-        {
-          "name": "資料流與介接設計",
-          "level": "進階"
-        }
-      ]
-    },
-    {
-      "id": "913d3efe-b066-4e4c-a0e1-87d35572d8b8",
-      "name": "數據視覺化",
-      "items": [
-        {
-          "name": "Tableau",
-          "level": "熟練"
-        },
-        {
-          "name": "Power BI",
-          "level": "進階"
+          "name": "Whisper",
+          "levelKey": "advanced"
         }
       ]
     },
     {
       "id": "4b675501-f4ea-472e-aa33-f8a4656ed807",
-      "name": "AI工具",
+      "track": "fullstack-ai",
+      "order": 2,
+      "name": {
+        "zh-TW": "AI 開發工具",
+        "en": "AI Developer Tooling"
+      },
       "items": [
         {
-          "name": "Vibe Coding",
-          "level": "進階"
-        },
-        {
           "name": "GPT",
-          "level": "進階"
+          "levelKey": "advanced"
         },
         {
-          "name": "coplit",
-          "level": "進階"
+          "name": "GitHub Copilot",
+          "levelKey": "advanced"
+        },
+        {
+          "name": "Vibe Coding",
+          "levelKey": "advanced"
         }
       ]
     },
     {
-      "id": "065e255d-70e9-48db-857a-3d3d38421d7d",
-      "name": "AI技能",
+      "id": "25b87453-765b-44a3-b7c5-a0f14caa7af6",
+      "track": "fullstack-ai",
+      "order": 3,
+      "name": {
+        "zh-TW": "後端開發與協作",
+        "en": "Backend & API Integration"
+      },
       "items": [
         {
-          "name": "withspear",
-          "level": "進階"
+          "name": "資料流與介接設計",
+          "levelKey": "advanced"
         },
         {
-          "name": "Langhchain",
-          "level": "進階"
+          "name": "Spring Boot",
+          "levelKey": "beginner"
         },
         {
-          "name": "RAG",
-          "level": "進階"
+          "name": "RESTful API",
+          "levelKey": "beginner"
+        }
+      ]
+    },
+    {
+      "id": "17f8dcd2-6a34-42f8-a419-c9956e651dd9",
+      "track": "fullstack-ai",
+      "order": 4,
+      "name": {
+        "zh-TW": "前端開發與協作",
+        "en": "Frontend Collaboration"
+      },
+      "items": [
+        {
+          "name": "Angular",
+          "levelKey": "beginner"
+        },
+        {
+          "name": "UI/UX 觀念",
+          "levelKey": "beginner"
         }
       ]
     },
     {
       "id": "368dca11-b589-4873-9a5d-e2c33d6b38d1",
-      "name": "工程與協作基礎",
+      "track": "fullstack-ai",
+      "order": 5,
+      "name": {
+        "zh-TW": "工程部署與協作",
+        "en": "DevOps & Collaboration"
+      },
       "items": [
         {
           "name": "Git",
-          "level": "入門"
+          "levelKey": "beginner"
         },
         {
           "name": "GitHub / GitLab 協作",
-          "level": "入門"
+          "levelKey": "beginner"
         },
         {
           "name": "Linux",
-          "level": "入門"
+          "levelKey": "beginner"
         },
         {
           "name": "Docker",
-          "level": "入門"
+          "levelKey": "beginner"
         }
       ]
     },
     {
       "id": "016380f3-4903-4765-9ec4-44f86148452b",
-      "name": "SQL",
+      "track": "fullstack-ai",
+      "order": 6,
+      "name": {
+        "zh-TW": "資料庫與 SQL",
+        "en": "Databases & SQL"
+      },
       "items": [
         {
           "name": "MySQL",
-          "level": "入門"
+          "levelKey": "beginner"
         },
         {
           "name": "PostgreSQL",
-          "level": "入門"
+          "levelKey": "beginner"
         },
         {
           "name": "SQL 查詢與優化",
-          "level": "入門"
+          "levelKey": "beginner"
         },
         {
           "name": "Schema 設計",
-          "level": "入門"
+          "levelKey": "beginner"
+        }
+      ]
+    },
+    {
+      "id": "646cf7f4-f179-474c-97d1-046312d17a1a",
+      "track": "data-bi",
+      "order": 7,
+      "name": {
+        "zh-TW": "資料分析與統計建模",
+        "en": "Data Analytics & Statistical Modeling"
+      },
+      "items": [
+        {
+          "name": "Python",
+          "levelKey": "proficient"
+        },
+        {
+          "name": "SAS",
+          "levelKey": "proficient"
+        },
+        {
+          "name": "SPSS",
+          "levelKey": "proficient"
+        },
+        {
+          "name": "統計建模",
+          "levelKey": "advanced"
+        },
+        {
+          "name": "R",
+          "levelKey": "beginner"
+        }
+      ]
+    },
+    {
+      "id": "913d3efe-b066-4e4c-a0e1-87d35572d8b8",
+      "track": "data-bi",
+      "order": 8,
+      "name": {
+        "zh-TW": "BI 與數據視覺化",
+        "en": "BI & Data Visualization"
+      },
+      "items": [
+        {
+          "name": "Tableau",
+          "levelKey": "proficient"
+        },
+        {
+          "name": "Power BI",
+          "levelKey": "advanced"
         }
       ]
     },
     {
       "id": "65a55efb-69ef-42ce-8f99-142630925f48",
-      "name": "開發訓練",
+      "track": "fullstack-ai",
+      "order": 9,
+      "name": {
+        "zh-TW": "軟體架構與流程訓練",
+        "en": "Architecture & Agile Practices"
+      },
       "items": [
         {
           "name": "微服務",
-          "level": "入門"
+          "levelKey": "beginner"
         },
         {
           "name": "敏捷式開發",
-          "level": "入門"
+          "levelKey": "beginner"
         }
       ]
     }
   ],
-  "experience": [
+  "certificates": [
     {
-      "id": "0105d3b7-ce27-4396-878d-f14b30571684",
-      "type": "Education",
-      "company": "東海大學",
-      "role": "碩士",
-      "period": "最高學歷 2013/09~2015/06",
-      "summary": "統計建模能力"
-    },
-    {
-      "id": "549e31b5-df70-47ef-96da-59da2189cca5",
-      "type": "Education",
-      "company": "東海大學",
-      "role": "學士",
-      "period": "2008/09~2013/06",
-      "summary": "統計理論，資料分析學習"
-    },
-    {
-      "id": "47f84254-1310-4f93-972a-3984648750c5",
-      "type": "Education",
-      "company": "私立正心高級中學",
-      "role": "高中",
-      "period": "2005/09~2008/06",
-      "summary": ""
-    },
-    {
-      "id": "1f573967-a7e3-4b88-87e7-7bc6c442676c",
-      "type": "Education",
-      "company": "私立正心高級中學",
-      "role": "國中",
-      "period": "2002/09~2005/06",
-      "summary": ""
-    },
-    {
-      "id": "d78edf46-759d-4eb9-80a1-c21870306728",
-      "type": "Work",
-      "company": "中山醫學大學",
-      "role": "研究助理/資料分析相關",
-      "period": "1 年",
-      "summary": "中山醫學大學擔任陳家玉教授所承接之衛生福利部國民健康署「先天缺陷流行病學暨監測指標」計畫的碩士級研究助理。主要工作內容包含：\n\n一、整合全民健保資料庫、出生通報檔與戶政資料，建立先天缺陷資料庫，並進行發生率與監測指標分析；\n\n二、比較先天缺陷通報代碼更新前後資料登錄之完整性與正確性；\n\n三、規劃與分析問卷，評估代碼更新對醫療院所及醫護人員臨床作業之影響；\n\n四、參考國內外監測系統評價工具，對我國先天缺陷監測機制進行整體評價。\n\n透過此計畫，我累積了大量實際處理大型資料庫與政策導向分析的經驗。"
-    },
-    {
-      "id": "9a46aed4-c267-48be-aaeb-86b929bb4390",
-      "type": "Work",
-      "company": "雲林科技大學",
-      "role": "專案助理/資料分析相關",
-      "period": "4 年",
-      "summary": "重大工作成果一｜決策樹分析 × 學生學習風險預測\n\n以 CART 決策樹分析 2,100+ 名新生修課資料，找出影響休退學的關鍵課程，並成功導入新生補強機制，使課程及格率提升 4% 以上。\n\n重大工作成果二｜學習成績預測模型（PDCA 機制）\n\n整合 UCAN 職業興趣與校務資料，分析 3,145 名學生、97 門課程，比較多種迴歸模型預測成績，實際應用於學習介入與追蹤機制。\n\n重大工作成果三｜學習行為大數據分析\n\n分析近 190 萬筆學習平台行為資料，設計學習行為特徵並建立成績預測模型，AUC 達 0.84，用於優化課程設計與學習策略。\n\n重大工作成果四｜資料視覺化競賽成果\n\n運用 Tableau 視覺化交通與環境資料，將複雜數據轉化為直覺圖表，作品獲高公局大數據視覺化競賽第二名。\n\n此外參與教育部高教深耕計畫，計畫規劃、推動和成果撰寫。"
-    },
-    {
-      "id": "7285909c-4ef8-4356-9860-8a3befa6380d",
-      "type": "Work",
-      "company": "精誠集團子公司台灣資服（TIST）",
-      "role": "數據分析師",
-      "period": "3 年",
-      "summary": "【技術開發與環境佈署】\n全端開發實務：有過前端、後端及資料庫系統開發，並具備 Linux 環境佈署與 Git 團隊版本控管協作經驗。\n跨職能開發協作： 具備高度適應力，曾於專案需求時期，主動支援 SA（系統分析）設計 與 PM（專案管理） 職責，確保技術需求與業務邏輯精準對接。\n\n【大型專案實績】\n大型企業數位轉型： 參與「石化企業數據戰情室」規劃，協助編寫 RFP（徵求建議書），定義核心技術規格與系統架構。\n政府數據治理： 參與「新竹縣社政數據儀表板」建置工程，優化資料流處理與視覺化呈現。\n商機自動化開拓： 獨立開發「政府標案自動化監測系統」，透過關鍵字精準篩選，成功助力公司獲取「台北市銀髮族計畫」。\n\n【個人榮譽、AI 專才與持續學習】\n年度殊榮： 獲公司推薦評選為 「年度貢獻工程師」。\nAI 技術實戰： 入選公司 AI 核心團隊，並於集團 AI 競賽中榮獲 第 9 名。\n自主學習與知識轉化： 積極參與集團自我學習計畫，針對 AI 應用與新技術趨勢撰寫深度學習心得與技術專文，內容詳實具前瞻性，榮獲 「學習優作獎」 肯定。"
+      "id": "fed9c419-a653-4700-b7be-5fd54ef1e00e",
+      "name": {
+        "zh-TW": "SPSS 商業數據分析師標準級認證",
+        "en": "SPSS Business Data Analyst Standard Certification"
+      },
+      "issuer": {
+        "zh-TW": "SPSS",
+        "en": "SPSS"
+      },
+      "year": "2015",
+      "link": "",
+      "desc": {
+        "zh-TW": "商業數據分析與統計軟體標準級專業認證。",
+        "en": "Standard-level professional certification in business data analytics with SPSS."
+      },
+      "image": {
+        "url": "./assets/images/1772936634125-SPSS_______.jpg",
+        "publicId": "",
+        "alt": {
+          "zh-TW": "SPSS 商業數據分析師標準級認證證書",
+          "en": "SPSS Business Data Analyst Standard Certificate"
+        }
+      }
     }
   ],
-  "achievements": [],
-  "courses": [
-    {
-      "id": "bd4ce11b-6446-44c4-93cb-182d53076d75",
-      "name": "Machine Learning Practical",
-      "issuer": "udemy",
-      "year": "2024",
-      "link": "",
-      "desc": "",
-      "photoPath": ""
-    },
-    {
-      "id": "222c7321-3247-4d18-ae82-a0fa170640dc",
-      "name": "postman",
-      "issuer": "udemy",
-      "year": "2025",
-      "link": "",
-      "desc": "學習postman 基礎設定",
-      "photoPath": ""
-    },
-    {
-      "id": "e03bc5c9-8b19-4b92-a112-bec797a4735c",
-      "name": "DOCKER",
-      "issuer": "UDEMY",
-      "year": "2025",
-      "link": "",
-      "desc": "學習DOCKER 容器基礎課程",
-      "photoPath": ""
-    },
-    {
-      "id": "1bc826ec-6181-4734-8df3-4132510b87a0",
-      "name": "網路爬蟲課程",
-      "issuer": "職訓局",
-      "year": "2026",
-      "link": "",
-      "desc": "",
-      "photoPath": ""
-    },
-    {
-      "id": "05f4c511-5bb4-42b2-9f14-f960766b517f",
-      "name": "影像辨識課程",
-      "issuer": "職訓局",
-      "year": "2026",
-      "link": "",
-      "desc": "影像辨識基本理論",
-      "photoPath": ""
-    },
-    {
-      "id": "50b0c542-884c-41b7-b26a-44477b98155b",
-      "name": "全端工程師",
-      "issuer": "職訓局",
-      "year": "2025",
-      "link": "",
-      "desc": "全端架構",
-      "photoPath": ""
-    },
-    {
-      "id": "b1d937b6-a441-446e-b0d0-59beed42d081",
-      "name": "AI langhchain",
-      "issuer": "職訓局",
-      "year": "2025",
-      "link": "",
-      "desc": "學習如何架構AI LANGHCHAIN",
-      "photoPath": ""
-    }
-  ],
-  "certificates": [],
   "awards": [
     {
       "id": "f5180d4a-fbea-48c0-adf9-2007002fa82d",
-      "name": "AI競賽",
-      "issuer": "精誠集團",
+      "name": {
+        "zh-TW": "精誠集團內部 AI 競賽第 9 名",
+        "en": "SYSTEX Group Internal AI Competition — 9th Place"
+      },
+      "issuer": {
+        "zh-TW": "精誠集團",
+        "en": "SYSTEX Group"
+      },
       "year": "2024",
       "link": "",
-      "desc": "參與集團舉辦的內部AI競賽，獲第9名",
-      "photoPath": ""
-    },
-    {
-      "id": "41cba08c-4c20-44aa-8ac9-6653655e036e",
-      "name": "第一屆半導體大數據分析競賽",
-      "issuer": "台積電",
-      "year": "2015",
-      "link": "",
-      "desc": "參與課程訓練以及初賽證明",
-      "photoPath": "https://cdn.jsdelivr.net/gh/terry076223/terry-CV@main/assets/images/1772940211029-__________.png"
-    },
-    {
-      "id": "6990cf95-b895-4757-a7a3-147391df737c",
-      "name": "SAS 校園大使",
-      "issuer": "SAS",
-      "year": "2014",
-      "link": "",
-      "desc": "協助SAS在學校推廣SAS軟體",
-      "photoPath": "https://cdn.jsdelivr.net/gh/terry076223/terry-CV@main/assets/images/1772937326545-SAS____.png"
-    },
-    {
-      "id": "fed9c419-a653-4700-b7be-5fd54ef1e00e",
-      "name": "SPSS-商業數據分析師標準級認證",
-      "issuer": "SPSS",
-      "year": "2015",
-      "link": "",
-      "desc": "SPSS認證",
-      "photoPath": "https://cdn.jsdelivr.net/gh/terry076223/terry-CV@main/assets/images/1772936634125-SPSS_______.jpg"
+      "desc": {
+        "zh-TW": "代表公司 AI 核心團隊參與集團內部 AI 競賽，於眾多參賽隊伍中榮獲第 9 名。",
+        "en": "Placed 9th in the SYSTEX Group internal AI competition as a member of the AI Core Team."
+      },
+      "image": {
+        "url": "",
+        "publicId": "",
+        "alt": {
+          "zh-TW": "",
+          "en": ""
+        }
+      }
     },
     {
       "id": "8c7fc7bc-1710-4a19-9cba-57bf1afcd7fd",
-      "name": "第三屆高速公路ETC資料再交通管理之應用創意競賽-ETC資料視覺化應用",
-      "issuer": "公路局",
+      "name": {
+        "zh-TW": "第三屆高速公路 ETC 資料在交通管理之應用創意競賽－ETC 資料視覺化應用（第 2 名）",
+        "en": "3rd National Freeway ETC Big Data Visualization Contest — 2nd Place"
+      },
+      "issuer": {
+        "zh-TW": "交通部高速公路局",
+        "en": "Freeway Bureau, MOTC"
+      },
       "year": "2017",
       "link": "",
-      "desc": "參加競賽第二名",
-      "photoPath": "https://cdn.jsdelivr.net/gh/terry076223/terry-CV@main/assets/images/1772936326913-tableau__.jpg"
+      "desc": {
+        "zh-TW": "運用 Tableau 進行國道 ETC 交通大數據視覺化分析，榮獲全國第 2 名。",
+        "en": "Awarded 2nd Place nationwide for Tableau visual analytics of Taiwan freeway ETC big data."
+      },
+      "image": {
+        "url": "./assets/images/1772936326913-tableau__.jpg",
+        "publicId": "",
+        "alt": {
+          "zh-TW": "高速公路 ETC 大數據視覺化競賽第 2 名獎狀",
+          "en": "2nd Place Certificate for National ETC Big Data Visualization Contest"
+        }
+      }
+    },
+    {
+      "id": "41cba08c-4c20-44aa-8ac9-6653655e036e",
+      "name": {
+        "zh-TW": "第一屆半導體大數據分析競賽",
+        "en": "1st Semiconductor Big Data Analytics Competition"
+      },
+      "issuer": {
+        "zh-TW": "台積電",
+        "en": "TSMC"
+      },
+      "year": "2015",
+      "link": "",
+      "desc": {
+        "zh-TW": "完成專業課程訓練並取得初賽參賽證明。",
+        "en": "Completed technical training and earned preliminary-round participation certification."
+      },
+      "image": {
+        "url": "./assets/images/1772940211029-__________.png",
+        "publicId": "",
+        "alt": {
+          "zh-TW": "台積電第一屆半導體大數據分析競賽證明",
+          "en": "TSMC 1st Semiconductor Big Data Analytics Competition Certificate"
+        }
+      }
+    },
+    {
+      "id": "6990cf95-b895-4757-a7a3-147391df737c",
+      "name": {
+        "zh-TW": "SAS 校園大使",
+        "en": "SAS Campus Ambassador"
+      },
+      "issuer": {
+        "zh-TW": "SAS",
+        "en": "SAS"
+      },
+      "year": "2014",
+      "link": "",
+      "desc": {
+        "zh-TW": "協助 SAS 於校園內推廣統計分析軟體與實務應用課程。",
+        "en": "Served as campus ambassador promoting SAS analytics software and workshops at university."
+      },
+      "image": {
+        "url": "./assets/images/1772937009418-SAS____.png",
+        "publicId": "",
+        "alt": {
+          "zh-TW": "SAS 校園大使聘書與認證",
+          "en": "SAS Campus Ambassador Certificate"
+        }
+      }
     }
   ],
-  "projects": [
+  "courses": [
     {
-      "id": "10d831ff-805e-474d-83af-c47c8246706f",
-      "name": "AI RAG試做",
-      "tech": "python/sql",
+      "id": "1bc826ec-6181-4734-8df3-4132510b87a0",
+      "name": {
+        "zh-TW": "網路爬蟲實務課程",
+        "en": "Web Scraping Practical Course"
+      },
+      "issuer": {
+        "zh-TW": "職訓局",
+        "en": "Workforce Development Agency"
+      },
+      "year": "2026",
       "link": "",
-      "desc": "可以詢問台灣不同年代的歌手和歌詞。可以給他猜歌。回復"
+      "desc": {
+        "zh-TW": "自動化資料擷取、排程與網頁解析實務訓練。",
+        "en": "Hands-on training in automated web scraping, scheduling, and HTML/API data extraction."
+      },
+      "image": {
+        "url": "",
+        "publicId": "",
+        "alt": {
+          "zh-TW": "",
+          "en": ""
+        }
+      }
     },
     {
-      "id": "e6f8b911-afb1-4bac-a916-db47bcd4f00c",
-      "name": "AI Languchain",
-      "tech": "python",
+      "id": "05f4c511-5bb4-42b2-9f14-f960766b517f",
+      "name": {
+        "zh-TW": "影像辨識課程",
+        "en": "Computer Vision & Image Recognition Course"
+      },
+      "issuer": {
+        "zh-TW": "職訓局",
+        "en": "Workforce Development Agency"
+      },
+      "year": "2026",
       "link": "",
-      "desc": "文章整理"
+      "desc": {
+        "zh-TW": "學習影像辨識基本理論與模型應用實務。",
+        "en": "Fundamentals of computer vision theory and practical image recognition models."
+      },
+      "image": {
+        "url": "",
+        "publicId": "",
+        "alt": {
+          "zh-TW": "",
+          "en": ""
+        }
+      }
     },
     {
-      "id": "3cac32e7-2bd1-4e55-8870-aab28a19a967",
-      "name": "影像辨識",
-      "tech": "python",
+      "id": "50b0c542-884c-41b7-b26a-44477b98155b",
+      "name": {
+        "zh-TW": "全端工程師培訓課程",
+        "en": "Fullstack Engineer Training Program"
+      },
+      "issuer": {
+        "zh-TW": "職訓局",
+        "en": "Workforce Development Agency"
+      },
+      "year": "2025",
       "link": "",
-      "desc": "辨識自己家人功能開發試做"
+      "desc": {
+        "zh-TW": "涵蓋前後端整合、資料庫設計與全端系統架構實作。",
+        "en": "Fullstack architecture covering frontend, backend APIs, and relational database design."
+      },
+      "image": {
+        "url": "",
+        "publicId": "",
+        "alt": {
+          "zh-TW": "",
+          "en": ""
+        }
+      }
     },
     {
-      "id": "c4015bf9-a85a-433c-b86e-63b34bae360a",
-      "name": "tableau 數據儀表板開發",
-      "tech": "tableau",
+      "id": "b1d937b6-a441-446e-b0d0-59beed42d081",
+      "name": {
+        "zh-TW": "AI LangChain 應用開發課程",
+        "en": "AI LangChain Application Development"
+      },
+      "issuer": {
+        "zh-TW": "職訓局",
+        "en": "Workforce Development Agency"
+      },
+      "year": "2025",
       "link": "",
-      "desc": "數據儀表板使用"
+      "desc": {
+        "zh-TW": "學習如何架構與開發 AI LangChain 應用流程。",
+        "en": "Practical architecture and workflow engineering with AI LangChain."
+      },
+      "image": {
+        "url": "",
+        "publicId": "",
+        "alt": {
+          "zh-TW": "",
+          "en": ""
+        }
+      }
     },
     {
-      "id": "11541f50-a17e-4a95-a8f4-ab383f2ac80e",
-      "name": "語音轉文字",
-      "tech": "python",
+      "id": "e03bc5c9-8b19-4b92-a112-bec797a4735c",
+      "name": {
+        "zh-TW": "Docker 容器基礎課程",
+        "en": "Docker Container Fundamentals"
+      },
+      "issuer": {
+        "zh-TW": "Udemy",
+        "en": "Udemy"
+      },
+      "year": "2025",
       "link": "",
-      "desc": "將語音切塊轉入withsper，在將內容組合"
+      "desc": {
+        "zh-TW": "學習 Docker 容器化基礎、映像檔建置與部署概念。",
+        "en": "Learned Docker containerization fundamentals, image builds, and deployment workflows."
+      },
+      "image": {
+        "url": "",
+        "publicId": "",
+        "alt": {
+          "zh-TW": "",
+          "en": ""
+        }
+      }
     },
     {
-      "id": "3d51466a-d86b-414c-b873-f650389b11d7",
-      "name": "商機自動監測",
-      "tech": "python/Linux 部屬",
+      "id": "222c7321-3247-4d18-ae82-a0fa170640dc",
+      "name": {
+        "zh-TW": "Postman API 測試實務",
+        "en": "Postman API Testing Essentials"
+      },
+      "issuer": {
+        "zh-TW": "Udemy",
+        "en": "Udemy"
+      },
+      "year": "2025",
       "link": "",
-      "desc": "商機自動監測： 導入政府公開招標網站每日自動抓取機制，提升情資蒐集效率。\n精準關鍵字策略：有效過濾並整理具備高轉化潛力的商機資訊。\n卓越專案獲取： 成功協助業務單位贏得「台北市銀髮族計畫」，實現年度業績目標。"
+      "desc": {
+        "zh-TW": "學習 Postman 基礎設定、環境變數與 API 測試流程。",
+        "en": "Learned Postman setup, environment configuration, and REST API testing workflows."
+      },
+      "image": {
+        "url": "",
+        "publicId": "",
+        "alt": {
+          "zh-TW": "",
+          "en": ""
+        }
+      }
+    },
+    {
+      "id": "bd4ce11b-6446-44c4-93cb-182d53076d75",
+      "name": {
+        "zh-TW": "Machine Learning Practical",
+        "en": "Machine Learning Practical"
+      },
+      "issuer": {
+        "zh-TW": "Udemy",
+        "en": "Udemy"
+      },
+      "year": "2024",
+      "link": "",
+      "desc": {
+        "zh-TW": "機器學習實務案例與模型建置流程演練。",
+        "en": "Hands-on machine learning case studies and end-to-end modeling practice."
+      },
+      "image": {
+        "url": "",
+        "publicId": "",
+        "alt": {
+          "zh-TW": "",
+          "en": ""
+        }
+      }
     }
   ]
 }

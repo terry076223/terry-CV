@@ -3,30 +3,43 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>後台登入 | CV Prototype</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <title>後台登入｜Terry Liu CV Admin</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-pb3VM2CO9sPeFm3N1T2nrvMx0s0wY8dq7Tjrvf7fPyMWj5D0wQx5QdRffzA2hY0vNnOqVqN5lrE6YCsQGFhDWg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles/admin.css" />
 </head>
 <body>
-  <div class="bg-grid"></div>
+  <a class="skip-link" href="#login-main">跳至登入表單</a>
+  <div class="bg-grid" aria-hidden="true"></div>
+
   <header class="admin-nav">
-    <div class="logo">CV<span>Lab</span> Admin</div>
+    <div class="logo">Terry<span>Liu</span> Admin</div>
     <div class="nav-actions">
-      <a class="btn ghost" href="./index.html">回前台</a>
+      <a class="btn ghost" href="./index.html">回公開履歷</a>
     </div>
   </header>
 
-  <main class="admin-shell">
-    <section class="card login-card" style="max-width: 520px; margin: 0 auto;">
-      <h1>後台登入</h1>
-      <p class="hint">此頁為 Prototype 示範用登入，僅於本地端驗證。</p>
-      <form id="login-form" class="form-grid">
-        <label>帳號<input type="text" id="login-username" placeholder="請輸入帳號" required /></label>
-        <label>密碼<input type="password" id="login-password" placeholder="請輸入密碼" required /></label>
-        <button type="submit" class="btn primary">登入</button>
+  <main id="login-main" class="admin-shell" tabindex="-1">
+    <section class="card login-card" aria-labelledby="login-heading">
+      <p class="eyebrow">Secure Admin Portal</p>
+      <h1 id="login-heading">管理後台登入</h1>
+      <p class="hint">由 Cloudflare Pages Functions 後端安全驗證並核發 HttpOnly Session Cookie。</p>
+
+      <div id="login-notice" class="banner banner-warning is-hidden" role="status" aria-live="polite"></div>
+      <div id="login-error" class="banner banner-error is-hidden" role="alert"></div>
+
+      <form id="login-form" class="form-stack" autocomplete="on">
+        <label class="field">
+          <span>管理員帳號</span>
+          <input type="text" id="login-username" name="username" autocomplete="username" placeholder="請輸入管理員帳號" required />
+        </label>
+        <label class="field">
+          <span>管理員密碼</span>
+          <input type="password" id="login-password" name="password" autocomplete="current-password" placeholder="請輸入管理員密碼" required />
+        </label>
+        <button type="submit" id="login-submit" class="btn primary">安全登入</button>
       </form>
     </section>
   </main>

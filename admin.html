@@ -3,142 +3,403 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>後台管理 | CV Prototype</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <title>履歷管理後台｜Terry Liu CV Admin</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles/admin.css" />
 </head>
 <body>
-  <div class="bg-grid"></div>
+  <a class="skip-link" href="#dashboard">跳至後台內容</a>
+  <div class="bg-grid" aria-hidden="true"></div>
+
   <header class="admin-nav">
-    <div class="logo">CV<span>Lab</span> Admin</div>
+    <div class="nav-brand">
+      <div class="logo">Terry<span>Liu</span> Admin</div>
+      <div class="session-badges">
+        <span class="badge" id="session-user">驗證中...</span>
+        <span class="badge badge-muted" id="service-github">GitHub: —</span>
+        <span class="badge badge-muted" id="service-cloudinary">Cloudinary: —</span>
+      </div>
+    </div>
     <div class="nav-actions">
-      <button id="logout-btn" class="btn ghost"><i class="fa-solid fa-arrow-right-from-bracket"></i> 登出</button>
-      <a class="btn primary" href="./index.html" target="_blank">前台</a>
+      <div class="lang-switch" role="group" aria-label="全域編輯語系切換">
+        <button type="button" class="btn ghost btn-sm is-active" id="global-lang-zh" data-global-lang="zh-TW" aria-pressed="true">繁體中文</button>
+        <button type="button" class="btn ghost btn-sm" id="global-lang-en" data-global-lang="en" aria-pressed="false">English</button>
+      </div>
+      <a class="btn ghost btn-sm" href="./index.html" target="_blank" rel="noopener noreferrer">檢視前台</a>
+      <button id="logout-btn" class="btn ghost btn-sm" type="button">登出</button>
     </div>
   </header>
 
   <main class="admin-shell">
-    
+    <div id="admin-loading" class="banner banner-info" role="status" aria-live="polite">正在驗證登入狀態並載入最新履歷資料...</div>
+    <div id="admin-error" class="banner banner-error is-hidden" role="alert"></div>
 
-    <section id="dashboard" class="dashboard hidden">
+    <section id="dashboard" class="dashboard is-hidden" tabindex="-1">
+      <!-- Sticky Publish Control Bar -->
+      <section class="card publish-bar" aria-label="草稿與發佈狀態">
+        <div class="publish-meta">
+          <span id="draft-status-badge" class="badge">已與正式站同步</span>
+          <span class="meta-text">遠端 SHA：<code id="draft-sha">—</code></span>
+          <span class="meta-text" id="draft-saved-at">尚未有本地草稿</span>
+        </div>
+        <div class="publish-actions">
+          <input type="text" id="publish-commit-msg" class="commit-input" placeholder="發佈備註（選填，例：更新作品與英文摘要）" aria-label="Git Commit 備註" />
+          <button type="button" id="export-draft-btn" class="btn ghost btn-sm">下載草稿 JSON</button>
+          <button type="button" id="publish-btn" class="btn primary">發佈至正式站</button>
+        </div>
+        <div id="publish-feedback" class="banner is-hidden" role="status" aria-live="polite"></div>
+      </section>
+
+      <!-- Draft Recovery Banner -->
+      <section id="draft-recovery-banner" class="banner banner-warning is-hidden" role="region" aria-label="本地草稿恢復提示">
+        <div class="banner-body">
+          <strong>偵測到未發佈的本地草稿</strong>
+          <p id="draft-recovery-text">您的瀏覽器保存了先前尚未發佈的編輯草稿，請選擇要恢復草稿或採用遠端最新版。</p>
+        </div>
+        <div class="banner-actions">
+          <button type="button" id="restore-draft-btn" class="btn primary btn-sm">恢復本地草稿</button>
+          <button type="button" id="discard-draft-btn" class="btn ghost btn-sm">採用遠端最新版</button>
+        </div>
+      </section>
+
+      <!-- 409 Conflict Resolution Banner -->
+      <section id="conflict-banner" class="banner banner-error is-hidden" role="alert">
+        <div class="banner-body">
+          <strong>偵測到版本衝突（409 VERSION_CONFLICT）</strong>
+          <p id="conflict-message">遠端 cv-data.json 已被其他裝置或提交更新，您的本地草稿已安全保留，尚未遺失。</p>
+        </div>
+        <div class="banner-actions">
+          <button type="button" id="conflict-backup-reload-btn" class="btn ghost btn-sm">下載目前草稿備份並載入最新版</button>
+          <button type="button" id="conflict-force-publish-btn" class="btn primary btn-sm">以最新 SHA 強制覆蓋發佈</button>
+        </div>
+      </section>
+
+      <!-- Overview Stats -->
       <div class="stats">
         <div class="stat-card">
-          <p class="label">履歷 / 經歷</p>
+          <p class="label">精選與作品總數</p>
+          <p class="value" id="stat-proj">0</p>
+        </div>
+        <div class="stat-card">
+          <p class="label">工作與學歷經歷</p>
           <p class="value" id="stat-exp">0</p>
         </div>
         <div class="stat-card">
-          <p class="label">課程 / 證照</p>
-          <p class="value" id="stat-cert">0</p>
+          <p class="label">技能分組</p>
+          <p class="value" id="stat-skills">0</p>
         </div>
         <div class="stat-card">
-          <p class="label">作品</p>
-          <p class="value" id="stat-proj">0</p>
+          <p class="label">證照 / 獎項 / 課程</p>
+          <p class="value" id="stat-cred">0</p>
         </div>
       </div>
 
-      <div class="grid admin-panels">
-        <section class="card">
+      <div class="admin-panels">
+        <!-- 1. Profile & Positioning -->
+        <section class="card panel-wide">
           <div class="panel-head">
             <div>
-              <p class="eyebrow">Security</p>
-              <h2>帳號安全 / 修改密碼</h2>
+              <p class="eyebrow">Profile &amp; Positioning</p>
+              <h2>個人資料、雙軸定位與公開聯絡方式</h2>
             </div>
+            <span class="badge badge-muted">僅公開 Email / GitHub / LinkedIn（無公開電話）</span>
           </div>
-          <form id="password-form" class="form-grid">
-            <label>目前密碼<input type="password" id="pwd-current" required /></label>
-            <label>新密碼<input type="password" id="pwd-new" required /></label>
-            <label>確認新密碼<input type="password" id="pwd-confirm" required /></label>
-            <button class="btn primary" type="submit">更新密碼</button>
-          </form>
-          <p class="hint">Prototype 僅於本地儲存密碼；正式系統應由後端驗證與雜湊儲存。</p>
-        </section>
-        <section class="card">
-          <div class="panel-head">
-            <div>
-              <p class="eyebrow">GitHub</p>
-              <h2>圖片上傳設定</h2>
+
+          <form id="profile-form" class="form-stack">
+            <div class="upload-row">
+              <div class="preview-box avatar-preview-box" id="avatar-preview-box">
+                <span class="preview-placeholder">尚未上傳頭像（前台自動顯示 TL SVG）</span>
+              </div>
+              <div class="upload-controls">
+                <label class="field">
+                  <span>頭像圖片網址（由 Cloudinary 簽章上傳自動填入）</span>
+                  <input id="avatar-url" type="text" readonly placeholder="尚未上傳" />
+                </label>
+                <input id="avatar-public-id" type="hidden" />
+                <div class="button-row">
+                  <input type="file" id="avatar-file" class="file-input-hidden" accept="image/jpeg,image/png,image/webp" />
+                  <button type="button" id="avatar-upload-btn" class="btn ghost btn-sm">上傳頭像至 Cloudinary</button>
+                  <button type="button" id="avatar-clear-btn" class="btn ghost btn-sm">移除頭像</button>
+                </div>
+                <progress id="avatar-progress" class="upload-progress is-hidden" max="100" value="0"></progress>
+                <p id="avatar-upload-status" class="hint" role="status" aria-live="polite">僅接受 JPG / PNG / WebP，上限 5 MB。</p>
+              </div>
             </div>
-          </div>
-          <form id="github-token-form" class="form-grid">
-            <label>GitHub Token
-              <input type="password" id="github-token" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" />
-              <small style="display: block; color: #9aa1b5; margin-top: 4px;">
-                <a href="https://github.com/settings/tokens" target="_blank" style="color: var(--accent);">建立 Token</a> (需 repo 權限)
-              </small>
-            </label>
-            <button class="btn primary" type="submit">儲存 Token</button>
-          </form>
-          <div id="token-status" style="margin-top: 12px; padding: 12px; background: rgba(255,255,255,0.03); border-radius: 8px; min-height: 40px;">
-            <p style="color: #9aa1b5; font-size: 12px; margin: 0;">Token 狀態：未設定</p>
-          </div>
-          <p class="hint">Token 儲存在本地，用於上傳圖片到 GitHub repo。建議使用 fine-grained token，權限設定為 "Contents: Read and Write"。</p>
-        </section>
-        <section class="card">
-          <div class="panel-head">
-            <div>
-              <p class="eyebrow">Profile</p>
-              <h2>關於我 / 聯絡方式</h2>
+
+            <div class="form-grid">
+              <label class="field">
+                <span>縮寫字母（頭像保底）</span>
+                <input id="profile-initials" maxlength="3" placeholder="TL" required />
+              </label>
+              <label class="field">
+                <span>公開 Email</span>
+                <input id="profile-email" type="email" placeholder="terry780918@gmail.com" required />
+              </label>
+              <label class="field">
+                <span>GitHub 個人主頁網址（留空則前台安全隱藏）</span>
+                <input id="profile-github" type="url" placeholder="https://github.com/your-username" />
+              </label>
+              <label class="field">
+                <span>LinkedIn 個人檔案網址（留空則前台安全隱藏）</span>
+                <input id="profile-linkedin" type="url" placeholder="https://www.linkedin.com/in/your-profile" />
+              </label>
+              <label class="field">
+                <span>首屏主軸 Track</span>
+                <select id="profile-primary-track">
+                  <option value="fullstack-ai">全端開發與 AI 應用（fullstack-ai）</option>
+                  <option value="data-bi">數據分析與 BI（data-bi）</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>次軸導流 Track</span>
+                <select id="profile-secondary-track">
+                  <option value="data-bi">數據分析與 BI（data-bi）</option>
+                  <option value="fullstack-ai">全端開發與 AI 應用（fullstack-ai）</option>
+                </select>
+              </label>
             </div>
-          </div>
-          <form id="profile-form" class="form-grid">
-            <label>姓名<input id="profile-name" required /></label>
-            <label>職稱<input id="profile-title" required /></label>
-            <label>所在地<input id="profile-location" /></label>
-            <label>Email<input id="profile-email" type="email" /></label>
-            <label>電話<input id="profile-phone" /></label>
-            <label>GitHub<input id="profile-github" type="url" placeholder="https://github.com/username" /></label>
-            <label>LinkedIn<input id="profile-linkedin" type="url" placeholder="https://linkedin.com/in/username" /></label>
-            <label style="grid-column: 1 / -1;">首頁簡介（heroDescription）<textarea id="profile-hero-description" rows="4" required></textarea></label>
-            <label style="grid-column: 1 / -1;">關於我簡介（aboutDescription）<textarea id="profile-about-description" rows="4" placeholder="補充說明或額外介紹"></textarea></label>
-            <label style="grid-column: 1 / -1;">大頭貼上傳（Prototype，存為 base64）<input id="profile-avatar" type="file" accept="image/*" /></label>
-            <button class="btn primary" type="submit">儲存</button>
-            <button class="btn ghost" type="button" id="profile-reset">清除變更</button>
+
+            <div class="lang-pane is-active" data-lang-pane="zh-TW">
+              <p class="lang-pane-label">繁體中文內容（zh-TW）</p>
+              <div class="form-grid">
+                <label class="field"><span>姓名（中）</span><input id="profile-name-zh" required /></label>
+                <label class="field"><span>所在地（中）</span><input id="profile-location-zh" /></label>
+                <label class="field"><span>主軸徽章（中）</span><input id="profile-badge-zh" /></label>
+                <label class="field"><span>主標題職稱（中）</span><input id="profile-headline-zh" required /></label>
+                <label class="field field-full"><span>首屏簡介（中）</span><textarea id="profile-hero-zh" rows="3" required></textarea></label>
+                <label class="field"><span>次軸導流標題（中）</span><input id="profile-bridge-label-zh" /></label>
+                <label class="field"><span>次軸導流摘要（中）</span><input id="profile-bridge-summary-zh" /></label>
+                <label class="field field-full"><span>關於我詳細介紹（中）</span><textarea id="profile-about-zh" rows="4"></textarea></label>
+                <label class="field"><span>SEO 網站標題（中）</span><input id="seo-title-zh" /></label>
+                <label class="field"><span>SEO 描述（中）</span><input id="seo-desc-zh" /></label>
+              </div>
+            </div>
+
+            <div class="lang-pane" data-lang-pane="en">
+              <p class="lang-pane-label">English Content (en)</p>
+              <div class="form-grid">
+                <label class="field"><span>Name (EN)</span><input id="profile-name-en" /></label>
+                <label class="field"><span>Location (EN)</span><input id="profile-location-en" /></label>
+                <label class="field"><span>Primary Badge (EN)</span><input id="profile-badge-en" /></label>
+                <label class="field"><span>Headline (EN)</span><input id="profile-headline-en" /></label>
+                <label class="field field-full"><span>Hero Summary (EN)</span><textarea id="profile-hero-en" rows="3"></textarea></label>
+                <label class="field"><span>Secondary Bridge Label (EN)</span><input id="profile-bridge-label-en" /></label>
+                <label class="field"><span>Secondary Bridge Summary (EN)</span><input id="profile-bridge-summary-en" /></label>
+                <label class="field field-full"><span>About Biography (EN)</span><textarea id="profile-about-en" rows="4"></textarea></label>
+                <label class="field"><span>SEO Site Title (EN)</span><input id="seo-title-en" /></label>
+                <label class="field"><span>SEO Description (EN)</span><input id="seo-desc-en" /></label>
+              </div>
+            </div>
+
+            <div class="button-row">
+              <button class="btn primary" type="submit">暫存個人資料至草稿</button>
+            </div>
           </form>
         </section>
 
+        <!-- 2. Quantified KPI Metrics -->
         <section class="card">
           <div class="panel-head">
             <div>
-              <p class="eyebrow">Experience</p>
-              <h2>工作經歷管理</h2>
+              <p class="eyebrow">KPI Metrics</p>
+              <h2>首屏量化實績卡片</h2>
             </div>
           </div>
-          <form id="exp-work-form" class="form-grid">
+          <form id="metric-form" class="form-stack">
+            <input type="hidden" id="metric-id" />
+            <div class="lang-pane is-active" data-lang-pane="zh-TW">
+              <div class="form-grid">
+                <label class="field"><span>關鍵數值（中）</span><input id="metric-val-zh" placeholder="190萬+" required /></label>
+                <label class="field"><span>指標說明（中）</span><input id="metric-label-zh" placeholder="學習行為大數據建模（AUC 0.84）" required /></label>
+              </div>
+            </div>
+            <div class="lang-pane" data-lang-pane="en">
+              <div class="form-grid">
+                <label class="field"><span>Metric Value (EN)</span><input id="metric-val-en" placeholder="1.9M+" /></label>
+                <label class="field"><span>Metric Label (EN)</span><input id="metric-label-en" placeholder="Learning logs modeled (AUC 0.84)" /></label>
+              </div>
+            </div>
+            <div class="button-row">
+              <button class="btn primary btn-sm" type="submit">暫存指標</button>
+              <button class="btn ghost btn-sm" type="button" id="metric-reset">清除表單</button>
+            </div>
+          </form>
+          <div class="list" id="metric-list"></div>
+        </section>
+
+        <!-- 3. Projects -->
+        <section class="card panel-wide">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Projects</p>
+              <h2>代表作與專案管理</h2>
+            </div>
+          </div>
+          <form id="proj-form" class="form-stack">
+            <input type="hidden" id="proj-id" />
+            <div class="form-grid">
+              <label class="field">
+                <span>技術主軸</span>
+                <select id="proj-track">
+                  <option value="fullstack-ai">全端與 AI 應用</option>
+                  <option value="data-bi">數據分析 / BI</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>排序權重（小在前）</span>
+                <input id="proj-order" type="number" min="1" value="1" />
+              </label>
+              <label class="field">
+                <span>連結狀態</span>
+                <select id="proj-link-status">
+                  <option value="private">企業內部專案（private）</option>
+                  <option value="pending">專案整理中（pending）</option>
+                  <option value="live">線上展示（live）</option>
+                  <option value="repo">原始碼連結（repo）</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>專案網址（僅 live/repo 時使用，須 https://）</span>
+                <input id="proj-link-url" type="url" placeholder="https://" />
+              </label>
+              <label class="field field-full">
+                <span>技術標籤（逗號分隔）</span>
+                <input id="proj-tech" placeholder="Python, LangChain, Linux" required />
+              </label>
+              <label class="checkbox-field">
+                <input id="proj-featured" type="checkbox" />
+                <span>設為精選代表作（前台置頂）</span>
+              </label>
+            </div>
+
+            <div class="upload-row">
+              <div class="preview-box" id="proj-image-preview">
+                <span class="preview-placeholder">選填作品預覽圖</span>
+              </div>
+              <div class="upload-controls">
+                <label class="field">
+                  <span>作品圖片網址</span>
+                  <input id="proj-image-url" type="text" readonly placeholder="由 Cloudinary 上傳填入" />
+                </label>
+                <input id="proj-image-public-id" type="hidden" />
+                <div class="button-row">
+                  <input type="file" id="proj-image-file" class="file-input-hidden" accept="image/jpeg,image/png,image/webp" />
+                  <button type="button" id="proj-image-upload-btn" class="btn ghost btn-sm">上傳作品圖片</button>
+                  <button type="button" id="proj-image-clear-btn" class="btn ghost btn-sm">清除圖片</button>
+                </div>
+                <progress id="proj-image-progress" class="upload-progress is-hidden" max="100" value="0"></progress>
+                <p id="proj-image-status" class="hint" role="status" aria-live="polite">支援 JPG / PNG / WebP，上限 5 MB。</p>
+              </div>
+            </div>
+
+            <div class="lang-pane is-active" data-lang-pane="zh-TW">
+              <div class="form-grid">
+                <label class="field field-full"><span>作品名稱（中）</span><input id="proj-name-zh" required /></label>
+                <label class="field field-full"><span>摘要說明（中）</span><textarea id="proj-summary-zh" rows="3" required></textarea></label>
+                <label class="field field-full"><span>亮點條列（中，每行一項）</span><textarea id="proj-highlights-zh" rows="3"></textarea></label>
+              </div>
+            </div>
+            <div class="lang-pane" data-lang-pane="en">
+              <div class="form-grid">
+                <label class="field field-full"><span>Project Name (EN)</span><input id="proj-name-en" /></label>
+                <label class="field field-full"><span>Summary (EN)</span><textarea id="proj-summary-en" rows="3"></textarea></label>
+                <label class="field field-full"><span>Highlights (EN, one per line)</span><textarea id="proj-highlights-en" rows="3"></textarea></label>
+              </div>
+            </div>
+
+            <div class="button-row">
+              <button class="btn primary btn-sm" type="submit">暫存作品</button>
+              <button class="btn ghost btn-sm" type="button" id="proj-reset">清除表單</button>
+            </div>
+          </form>
+          <div class="list" id="proj-list"></div>
+        </section>
+
+        <!-- 4. Work Experience -->
+        <section class="card">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Work Experience</p>
+              <h2>工作經歷管理（自動時序倒序）</h2>
+            </div>
+          </div>
+          <form id="exp-work-form" class="form-stack">
             <input type="hidden" id="exp-work-id" />
-            <input type="hidden" id="exp-work-type" value="Work" />
-            <label>機構/公司<input id="exp-work-company" required /></label>
-            <label>職稱/角色<input id="exp-work-role" required /></label>
-            <label>期間<input id="exp-work-period" placeholder="2022 - Now" required /></label>
-            <label>摘要<textarea id="exp-work-summary" rows="3" required></textarea></label>
-            <button class="btn primary" type="submit">儲存</button>
-            <button class="btn ghost" type="button" id="exp-work-reset">清除表單</button>
+            <div class="form-grid">
+              <label class="field"><span>開始年月（YYYY-MM）</span><input id="exp-work-start" placeholder="2022-01" /></label>
+              <label class="field"><span>結束年月（YYYY-MM，在職留空）</span><input id="exp-work-end" placeholder="2025-01" /></label>
+              <label class="field"><span>排序權重（同日期時使用）</span><input id="exp-work-order" type="number" min="1" value="1" /></label>
+              <label class="checkbox-field"><input id="exp-work-current" type="checkbox" /><span>目前在職</span></label>
+            </div>
+            <div class="lang-pane is-active" data-lang-pane="zh-TW">
+              <div class="form-grid">
+                <label class="field"><span>機構 / 公司（中）</span><input id="exp-work-company-zh" required /></label>
+                <label class="field"><span>職稱（中）</span><input id="exp-work-role-zh" required /></label>
+                <label class="field field-full"><span>期間備註（未填起訖年月時顯示，中）</span><input id="exp-work-period-zh" placeholder="3 年（待補確切起訖年月）" /></label>
+                <label class="field field-full"><span>摘要（中）</span><textarea id="exp-work-summary-zh" rows="3"></textarea></label>
+                <label class="field field-full"><span>重要實績條列（中，每行一項）</span><textarea id="exp-work-highlights-zh" rows="3"></textarea></label>
+              </div>
+            </div>
+            <div class="lang-pane" data-lang-pane="en">
+              <div class="form-grid">
+                <label class="field"><span>Company (EN)</span><input id="exp-work-company-en" /></label>
+                <label class="field"><span>Role (EN)</span><input id="exp-work-role-en" /></label>
+                <label class="field field-full"><span>Period Note (EN)</span><input id="exp-work-period-en" placeholder="3 yrs (exact months pending)" /></label>
+                <label class="field field-full"><span>Summary (EN)</span><textarea id="exp-work-summary-en" rows="3"></textarea></label>
+                <label class="field field-full"><span>Highlights (EN, one per line)</span><textarea id="exp-work-highlights-en" rows="3"></textarea></label>
+              </div>
+            </div>
+            <div class="button-row">
+              <button class="btn primary btn-sm" type="submit">暫存工作經歷</button>
+              <button class="btn ghost btn-sm" type="button" id="exp-work-reset">清除表單</button>
+            </div>
           </form>
           <div class="list" id="work-list"></div>
         </section>
 
+        <!-- 5. Education -->
         <section class="card">
           <div class="panel-head">
             <div>
-              <p class="eyebrow">Experience</p>
+              <p class="eyebrow">Education</p>
               <h2>學歷管理</h2>
             </div>
           </div>
-          <form id="exp-edu-form" class="form-grid">
+          <form id="exp-edu-form" class="form-stack">
             <input type="hidden" id="exp-edu-id" />
-            <input type="hidden" id="exp-edu-type" value="Education" />
-            <label>學校/機構<input id="exp-edu-company" required /></label>
-            <label>學位/身分<input id="exp-edu-role" required /></label>
-            <label>期間<input id="exp-edu-period" placeholder="最高學歷 / 年份" required /></label>
-            <label>摘要<textarea id="exp-edu-summary" rows="3" required></textarea></label>
-            <button class="btn primary" type="submit">儲存</button>
-            <button class="btn ghost" type="button" id="exp-edu-reset">清除表單</button>
+            <div class="form-grid">
+              <label class="field"><span>入學年月（YYYY-MM）</span><input id="exp-edu-start" placeholder="2013-09" /></label>
+              <label class="field"><span>畢業年月（YYYY-MM）</span><input id="exp-edu-end" placeholder="2015-06" /></label>
+              <label class="field"><span>排序權重</span><input id="exp-edu-order" type="number" min="1" value="1" /></label>
+            </div>
+            <div class="lang-pane is-active" data-lang-pane="zh-TW">
+              <div class="form-grid">
+                <label class="field"><span>學校與系所（中）</span><input id="exp-edu-company-zh" required /></label>
+                <label class="field"><span>學位（中）</span><input id="exp-edu-role-zh" required /></label>
+                <label class="field field-full"><span>期間備註（中）</span><input id="exp-edu-period-zh" /></label>
+                <label class="field field-full"><span>摘要（中）</span><textarea id="exp-edu-summary-zh" rows="2"></textarea></label>
+              </div>
+            </div>
+            <div class="lang-pane" data-lang-pane="en">
+              <div class="form-grid">
+                <label class="field"><span>School &amp; Department (EN)</span><input id="exp-edu-company-en" /></label>
+                <label class="field"><span>Degree (EN)</span><input id="exp-edu-role-en" /></label>
+                <label class="field field-full"><span>Period Note (EN)</span><input id="exp-edu-period-en" /></label>
+                <label class="field field-full"><span>Summary (EN)</span><textarea id="exp-edu-summary-en" rows="2"></textarea></label>
+              </div>
+            </div>
+            <div class="button-row">
+              <button class="btn primary btn-sm" type="submit">暫存學歷</button>
+              <button class="btn ghost btn-sm" type="button" id="exp-edu-reset">清除表單</button>
+            </div>
           </form>
           <div class="list" id="edu-list"></div>
         </section>
 
+        <!-- 6. Skills -->
         <section class="card">
           <div class="panel-head">
             <div>
@@ -146,156 +407,190 @@
               <h2>技能樹管理</h2>
             </div>
           </div>
-          <form id="skill-form" class="form-grid">
+          <form id="skill-form" class="form-stack">
             <input type="hidden" id="skill-id" />
-            <label>技能類別<input id="skill-name" placeholder="資料分析 / 前端協作 等" required /></label>
-            <label style="grid-column: 1 / -1;">技能條目 + 等級（用「名稱|等級」格式，逗號分隔）
-              <textarea id="skill-items" rows="3" placeholder="Python|熟練, SAS|剛接觸, R|入門" required></textarea>
+            <div class="form-grid">
+              <label class="field">
+                <span>技術主軸</span>
+                <select id="skill-track">
+                  <option value="fullstack-ai">全端與 AI 應用</option>
+                  <option value="data-bi">數據分析 / BI</option>
+                </select>
+              </label>
+              <label class="field"><span>排序權重</span><input id="skill-order" type="number" min="1" value="1" /></label>
+            </div>
+            <div class="lang-pane is-active" data-lang-pane="zh-TW">
+              <label class="field"><span>技能分類名稱（中）</span><input id="skill-name-zh" required /></label>
+            </div>
+            <div class="lang-pane" data-lang-pane="en">
+              <label class="field"><span>Category Name (EN)</span><input id="skill-name-en" /></label>
+            </div>
+            <label class="field">
+              <span>技能項目與等級（格式：名稱|levelKey，逗號分隔）</span>
+              <textarea id="skill-items" rows="3" placeholder="Python|proficient, LangChain|advanced, Docker|beginner" required></textarea>
             </label>
-            <p class="hint" style="grid-column: 1 / -1;">等級建議：熟練 / 進階 / 入門 / 剛接觸（自由文字亦可）</p>
-            <button class="btn primary" type="submit">儲存</button>
-            <button class="btn ghost" type="button" id="skill-reset">清除表單</button>
+            <p class="hint">可用 levelKey：proficient（熟練）、advanced（進階）、intermediate（中等）、beginner（入門）、familiar（基礎）。</p>
+            <div class="button-row">
+              <button class="btn primary btn-sm" type="submit">暫存技能組</button>
+              <button class="btn ghost btn-sm" type="button" id="skill-reset">清除表單</button>
+            </div>
           </form>
           <div class="list" id="skill-list"></div>
         </section>
 
-        <section class="card">
-          <div class="panel-head">
-            <div>
-              <p class="eyebrow">Courses</p>
-              <h2>課程</h2>
-            </div>
-          </div>
-          <div style="display: grid; grid-template-columns: 1fr 320px; gap: 24px; align-items: start;">
-            <form id="course-form" class="form-grid">
-              <input type="hidden" id="course-id" />
-              <label>名稱<input id="course-name" required /></label>
-              <label>主辦單位<input id="course-issuer" required /></label>
-              <label>年份<input id="course-year" placeholder="2024" required /></label>
-              <label>連結（可留空）<input id="course-link" /></label>
-              <label>說明<textarea id="course-desc" rows="3"></textarea></label>
-              <label>課程照片路徑
-                <input id="course-photo-path" placeholder="例：assets/images/course1.jpg" readonly />
-                <small style="display: block; color: #9aa1b5; margin-top: 4px;">圖片路徑（例：assets/images/filename.jpg）</small>
-              </label>
-              <div style="display: flex; gap: 8px;">
-                <input type="file" id="course-photo-file" accept="image/*" style="display: none;" />
-                <button class="btn ghost" type="button" id="course-upload-btn" onclick="document.getElementById('course-photo-file').click()">
-                  <i class="fa-solid fa-upload"></i> 上傳圖片
-                </button>
-              </div>
-              <button class="btn primary" type="submit">儲存</button>
-              <button class="btn ghost" type="button" id="course-reset">清除表單</button>
-            </form>
-            <div style="display: flex; flex-direction: column; gap: 12px; align-items: center;">
-              <p style="font-size: 12px; color: #9aa1b5; margin: 0;">照片預覽</p>
-              <div id="course-photo-preview" style="width: 280px; height: 280px; border-radius: 8px; overflow: hidden; background: rgba(255,255,255,0.05); border: 2px solid #1f2637; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                <p style="color: #9aa1b5; font-size: 12px; margin: 0; text-align: center; padding: 12px;">上傳照片後預覽</p>
-              </div>
-            </div>
-          </div>
-          <div class="list" id="course-list"></div>
-        </section>
-
+        <!-- 7. Certificates -->
         <section class="card">
           <div class="panel-head">
             <div>
               <p class="eyebrow">Certificates</p>
-              <h2>證照</h2>
+              <h2>專業證照管理</h2>
             </div>
           </div>
-          <div style="display: grid; grid-template-columns: 1fr 320px; gap: 24px; align-items: start;">
-            <form id="cert-form" class="form-grid">
-              <input type="hidden" id="cert-id" />
-              <label>名稱<input id="cert-name" required /></label>
-              <label>主辦單位<input id="cert-issuer" required /></label>
-              <label>年份<input id="cert-year" placeholder="2024" required /></label>
-              <label>連結（可留空）<input id="cert-link" /></label>
-              <label>說明<textarea id="cert-desc" rows="3"></textarea></label>
-              <label>證照照片路徑
-                <input id="cert-photo-path" placeholder="例：assets/images/cert1.jpg" readonly />
-                <small style="display: block; color: #9aa1b5; margin-top: 4px;">圖片路徑（例：assets/images/filename.jpg）</small>
-              </label>
-              <div style="display: flex; gap: 8px;">
-                <input type="file" id="cert-photo-file" accept="image/*" style="display: none;" />
-                <button class="btn ghost" type="button" id="cert-upload-btn" onclick="document.getElementById('cert-photo-file').click()">
-                  <i class="fa-solid fa-upload"></i> 上傳圖片
-                </button>
-              </div>
-              <button class="btn primary" type="submit">儲存</button>
-              <button class="btn ghost" type="button" id="cert-reset">清除表單</button>
-            </form>
-            <div style="display: flex; flex-direction: column; gap: 12px; align-items: center;">
-              <p style="font-size: 12px; color: #9aa1b5; margin: 0;">照片預覽</p>
-              <div id="cert-photo-preview" style="width: 280px; height: 280px; border-radius: 8px; overflow: hidden; background: rgba(255,255,255,0.05); border: 2px solid #1f2637; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                <p style="color: #9aa1b5; font-size: 12px; margin: 0; text-align: center; padding: 12px;">上傳照片後預覽</p>
+          <form id="cert-form" class="form-stack">
+            <input type="hidden" id="cert-id" />
+            <div class="form-grid">
+              <label class="field"><span>年份</span><input id="cert-year" placeholder="2015" required /></label>
+              <label class="field"><span>驗證連結（選填 https://）</span><input id="cert-link" type="url" placeholder="https://" /></label>
+            </div>
+            <div class="upload-row">
+              <div class="preview-box" id="cert-image-preview"><span class="preview-placeholder">尚未上傳證照圖</span></div>
+              <div class="upload-controls">
+                <label class="field"><span>圖片網址</span><input id="cert-image-url" type="text" readonly /></label>
+                <input id="cert-image-public-id" type="hidden" />
+                <div class="button-row">
+                  <input type="file" id="cert-image-file" class="file-input-hidden" accept="image/jpeg,image/png,image/webp" />
+                  <button type="button" id="cert-image-upload-btn" class="btn ghost btn-sm">上傳證照圖片</button>
+                  <button type="button" id="cert-image-clear-btn" class="btn ghost btn-sm">清除圖片</button>
+                </div>
+                <progress id="cert-image-progress" class="upload-progress is-hidden" max="100" value="0"></progress>
+                <p id="cert-image-status" class="hint" role="status" aria-live="polite">支援 JPG / PNG / WebP，上限 5 MB。</p>
               </div>
             </div>
-          </div>
+            <div class="lang-pane is-active" data-lang-pane="zh-TW">
+              <div class="form-grid">
+                <label class="field"><span>證照名稱（中）</span><input id="cert-name-zh" required /></label>
+                <label class="field"><span>發證機構（中）</span><input id="cert-issuer-zh" required /></label>
+                <label class="field field-full"><span>說明（中）</span><textarea id="cert-desc-zh" rows="2"></textarea></label>
+              </div>
+            </div>
+            <div class="lang-pane" data-lang-pane="en">
+              <div class="form-grid">
+                <label class="field"><span>Certificate Name (EN)</span><input id="cert-name-en" /></label>
+                <label class="field"><span>Issuer (EN)</span><input id="cert-issuer-en" /></label>
+                <label class="field field-full"><span>Description (EN)</span><textarea id="cert-desc-en" rows="2"></textarea></label>
+              </div>
+            </div>
+            <div class="button-row">
+              <button class="btn primary btn-sm" type="submit">暫存證照</button>
+              <button class="btn ghost btn-sm" type="button" id="cert-reset">清除表單</button>
+            </div>
+          </form>
           <div class="list" id="cert-list"></div>
         </section>
 
+        <!-- 8. Awards -->
         <section class="card">
           <div class="panel-head">
             <div>
               <p class="eyebrow">Awards</p>
-              <h2>獎狀 / 競賽</h2>
+              <h2>競賽獎項管理</h2>
             </div>
           </div>
-          <div style="display: grid; grid-template-columns: 1fr 320px; gap: 24px; align-items: start;">
-            <form id="award-form" class="form-grid">
-              <input type="hidden" id="award-id" />
-              <label>名稱<input id="award-name" required /></label>
-              <label>主辦單位<input id="award-issuer" required /></label>
-              <label>年份<input id="award-year" placeholder="2024" required /></label>
-              <label>連結（可留空）<input id="award-link" /></label>
-              <label>說明<textarea id="award-desc" rows="3"></textarea></label>
-              <label>獎狀照片路徑
-                <input id="award-photo-path" placeholder="例：assets/images/award1.jpg" readonly />
-                <small style="display: block; color: #9aa1b5; margin-top: 4px;">圖片路徑（例：assets/images/filename.jpg）</small>
-              </label>
-              <div style="display: flex; gap: 8px;">
-                <input type="file" id="award-photo-file" accept="image/*" style="display: none;" />
-                <button class="btn ghost" type="button" id="award-upload-btn" onclick="document.getElementById('award-photo-file').click()">
-                  <i class="fa-solid fa-upload"></i> 上傳圖片
-                </button>
-              </div>
-              <button class="btn primary" type="submit">儲存</button>
-              <button class="btn ghost" type="button" id="award-reset">清除表單</button>
-            </form>
-            <div style="display: flex; flex-direction: column; gap: 12px; align-items: center;">
-              <p style="font-size: 12px; color: #9aa1b5; margin: 0;">照片預覽</p>
-              <div id="award-photo-preview" style="width: 280px; height: 280px; border-radius: 8px; overflow: hidden; background: rgba(255,255,255,0.05); border: 2px solid #1f2637; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                <p style="color: #9aa1b5; font-size: 12px; margin: 0; text-align: center; padding: 12px;">上傳照片後預覽</p>
+          <form id="award-form" class="form-stack">
+            <input type="hidden" id="award-id" />
+            <div class="form-grid">
+              <label class="field"><span>年份</span><input id="award-year" placeholder="2024" required /></label>
+              <label class="field"><span>相關連結（選填 https://）</span><input id="award-link" type="url" placeholder="https://" /></label>
+            </div>
+            <div class="upload-row">
+              <div class="preview-box" id="award-image-preview"><span class="preview-placeholder">尚未上傳獎狀圖</span></div>
+              <div class="upload-controls">
+                <label class="field"><span>圖片網址</span><input id="award-image-url" type="text" readonly /></label>
+                <input id="award-image-public-id" type="hidden" />
+                <div class="button-row">
+                  <input type="file" id="award-image-file" class="file-input-hidden" accept="image/jpeg,image/png,image/webp" />
+                  <button type="button" id="award-image-upload-btn" class="btn ghost btn-sm">上傳獎狀圖片</button>
+                  <button type="button" id="award-image-clear-btn" class="btn ghost btn-sm">清除圖片</button>
+                </div>
+                <progress id="award-image-progress" class="upload-progress is-hidden" max="100" value="0"></progress>
+                <p id="award-image-status" class="hint" role="status" aria-live="polite">支援 JPG / PNG / WebP，上限 5 MB。</p>
               </div>
             </div>
-          </div>
-          <div class="list" id="award-list" style="margin-top: 24px;"></div>
+            <div class="lang-pane is-active" data-lang-pane="zh-TW">
+              <div class="form-grid">
+                <label class="field"><span>獎項名稱（中）</span><input id="award-name-zh" required /></label>
+                <label class="field"><span>主辦單位（中）</span><input id="award-issuer-zh" required /></label>
+                <label class="field field-full"><span>說明（中）</span><textarea id="award-desc-zh" rows="2"></textarea></label>
+              </div>
+            </div>
+            <div class="lang-pane" data-lang-pane="en">
+              <div class="form-grid">
+                <label class="field"><span>Award Name (EN)</span><input id="award-name-en" /></label>
+                <label class="field"><span>Issuer (EN)</span><input id="award-issuer-en" /></label>
+                <label class="field field-full"><span>Description (EN)</span><textarea id="award-desc-en" rows="2"></textarea></label>
+              </div>
+            </div>
+            <div class="button-row">
+              <button class="btn primary btn-sm" type="submit">暫存獎項</button>
+              <button class="btn ghost btn-sm" type="button" id="award-reset">清除表單</button>
+            </div>
+          </form>
+          <div class="list" id="award-list"></div>
         </section>
 
+        <!-- 9. Courses -->
         <section class="card">
           <div class="panel-head">
             <div>
-              <p class="eyebrow">Projects</p>
-              <h2>作品管理</h2>
+              <p class="eyebrow">Courses</p>
+              <h2>進修課程管理</h2>
             </div>
           </div>
-          <form id="proj-form" class="form-grid">
-            <input type="hidden" id="proj-id" />
-            <label>作品名稱<input id="proj-name" required /></label>
-            <label>技術標籤<input id="proj-tech" placeholder="HTML / CSS / JS" required /></label>
-            <label>專案連結<input id="proj-link" placeholder="https://" /></label>
-            <label>說明<textarea id="proj-desc" rows="3" required></textarea></label>
-            <button class="btn primary" type="submit">儲存</button>
-            <button class="btn ghost" type="button" id="proj-reset">清除表單</button>
+          <form id="course-form" class="form-stack">
+            <input type="hidden" id="course-id" />
+            <div class="form-grid">
+              <label class="field"><span>年份</span><input id="course-year" placeholder="2025" required /></label>
+              <label class="field"><span>課程連結（選填 https://）</span><input id="course-link" type="url" placeholder="https://" /></label>
+            </div>
+            <div class="upload-row">
+              <div class="preview-box" id="course-image-preview"><span class="preview-placeholder">尚未上傳課程圖片</span></div>
+              <div class="upload-controls">
+                <label class="field"><span>圖片網址</span><input id="course-image-url" type="text" readonly /></label>
+                <input id="course-image-public-id" type="hidden" />
+                <div class="button-row">
+                  <input type="file" id="course-image-file" class="file-input-hidden" accept="image/jpeg,image/png,image/webp" />
+                  <button type="button" id="course-image-upload-btn" class="btn ghost btn-sm">上傳課程圖片</button>
+                  <button type="button" id="course-image-clear-btn" class="btn ghost btn-sm">清除圖片</button>
+                </div>
+                <progress id="course-image-progress" class="upload-progress is-hidden" max="100" value="0"></progress>
+                <p id="course-image-status" class="hint" role="status" aria-live="polite">支援 JPG / PNG / WebP，上限 5 MB。</p>
+              </div>
+            </div>
+            <div class="lang-pane is-active" data-lang-pane="zh-TW">
+              <div class="form-grid">
+                <label class="field"><span>課程名稱（中）</span><input id="course-name-zh" required /></label>
+                <label class="field"><span>機構 / 平台（中）</span><input id="course-issuer-zh" required /></label>
+                <label class="field field-full"><span>說明（中）</span><textarea id="course-desc-zh" rows="2"></textarea></label>
+              </div>
+            </div>
+            <div class="lang-pane" data-lang-pane="en">
+              <div class="form-grid">
+                <label class="field"><span>Course Name (EN)</span><input id="course-name-en" /></label>
+                <label class="field"><span>Platform / Issuer (EN)</span><input id="course-issuer-en" /></label>
+                <label class="field field-full"><span>Description (EN)</span><textarea id="course-desc-en" rows="2"></textarea></label>
+              </div>
+            </div>
+            <div class="button-row">
+              <button class="btn primary btn-sm" type="submit">暫存課程</button>
+              <button class="btn ghost btn-sm" type="button" id="course-reset">清除表單</button>
+            </div>
           </form>
-          <div class="list" id="proj-list"></div>
+          <div class="list" id="course-list"></div>
         </section>
       </div>
     </section>
   </main>
 
-  <script src="./scripts/github-uploader.js"></script>
   <script type="module" src="./scripts/admin.js"></script>
 </body>
 </html>
