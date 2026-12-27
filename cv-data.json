@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-27T08:11:01.139Z",
+  "updatedAt": "2026-12-27T08:33:30.206Z",
   "defaultLocale": "zh-TW",
   "supportedLocales": [
     "zh-TW",
@@ -163,45 +163,6 @@
       }
     },
     {
-      "id": "10d831ff-805e-474d-83af-c47c8246706f",
-      "featured": true,
-      "order": 2,
-      "track": "fullstack-ai",
-      "name": {
-        "zh-TW": "台灣流行音樂 AI RAG 問答原型",
-        "en": "Taiwanese Pop Music AI RAG Q&A Prototype"
-      },
-      "summary": {
-        "zh-TW": "結合 Python、SQL 與 RAG 檢索增強生成架構，打造可查詢台灣不同年代歌手、歌詞並支援互動猜歌回覆的領域知識問答原型。",
-        "en": "Built a Retrieval-Augmented Generation (RAG) prototype using Python and SQL to answer queries on Taiwanese singers and lyrics across eras, including an interactive song-guessing mode."
-      },
-      "highlights": [
-        {
-          "zh-TW": "整合結構化 SQL 曲庫資料與語意檢索流程，提升回覆準確度",
-          "en": "Combined structured SQL catalog lookup with semantic retrieval for grounded answers"
-        },
-        {
-          "zh-TW": "支援跨年代歌手資訊問答與互動式猜歌體驗",
-          "en": "Supports multi-era artist Q&A and interactive lyric-based song guessing"
-        }
-      ],
-      "tech": [
-        "Python",
-        "SQL",
-        "RAG"
-      ],
-      "linkStatus": "pending",
-      "linkUrl": "",
-      "image": {
-        "url": "",
-        "publicId": "",
-        "alt": {
-          "zh-TW": "",
-          "en": ""
-        }
-      }
-    },
-    {
       "id": "11541f50-a17e-4a95-a8f4-ab383f2ac80e",
       "featured": true,
       "order": 3,
@@ -240,40 +201,6 @@
       }
     },
     {
-      "id": "e6f8b911-afb1-4bac-a916-db47bcd4f00c",
-      "featured": false,
-      "order": 4,
-      "track": "fullstack-ai",
-      "name": {
-        "zh-TW": "LangChain 文章自動化整理工具",
-        "en": "LangChain Automated Article Summarizer"
-      },
-      "summary": {
-        "zh-TW": "運用 Python 與 LangChain 串接大型語言模型，將長篇文章自動進行結構化摘要、重點擷取與分類整理。",
-        "en": "Developed a Python and LangChain workflow to automate structured summarization, key-point extraction, and topic organization for long-form articles."
-      },
-      "highlights": [
-        {
-          "zh-TW": "以模組化 Prompt Chain 產出一致格式的重點整理",
-          "en": "Modular prompt chaining for consistent structured article digests"
-        }
-      ],
-      "tech": [
-        "Python",
-        "LangChain"
-      ],
-      "linkStatus": "pending",
-      "linkUrl": "",
-      "image": {
-        "url": "",
-        "publicId": "",
-        "alt": {
-          "zh-TW": "",
-          "en": ""
-        }
-      }
-    },
-    {
       "id": "c4015bf9-a85a-433c-b86e-63b34bae360a",
       "featured": false,
       "order": 5,
@@ -297,40 +224,6 @@
         "BI Visualization"
       ],
       "linkStatus": "private",
-      "linkUrl": "",
-      "image": {
-        "url": "",
-        "publicId": "",
-        "alt": {
-          "zh-TW": "",
-          "en": ""
-        }
-      }
-    },
-    {
-      "id": "3cac32e7-2bd1-4e55-8870-aab28a19a967",
-      "featured": false,
-      "order": 6,
-      "track": "fullstack-ai",
-      "name": {
-        "zh-TW": "客製化家庭影像辨識實作",
-        "en": "Custom Family Image Recognition Prototype"
-      },
-      "summary": {
-        "zh-TW": "基於 Python 進行影像辨識模型訓練與測試，實作個人化家庭成員辨識功能原型，驗證端到端資料標註與推論流程。",
-        "en": "Built a Python computer-vision prototype for personalized family-member recognition, validating end-to-end dataset labeling, training, and inference."
-      },
-      "highlights": [
-        {
-          "zh-TW": "完成自建樣本前處理、模型微調與本地推論驗證",
-          "en": "End-to-end custom dataset preprocessing, fine-tuning, and local inference"
-        }
-      ],
-      "tech": [
-        "Python",
-        "Computer Vision"
-      ],
-      "linkStatus": "pending",
       "linkUrl": "",
       "image": {
         "url": "",
@@ -957,6 +850,106 @@
     }
   ],
   "courses": [
+    {
+      "id": "14949b8a-5134-4a82-9e76-a7177e049dde",
+      "name": {
+        "zh-TW": "LLM 應用開發班：LangChain 與 AI Agent 實務班（進修中）",
+        "en": "LLM Application Development: LangChain & AI Agents (In Progress)"
+      },
+      "issuer": {
+        "zh-TW": "職訓局",
+        "en": "Workforce Development Agency"
+      },
+      "year": "2026",
+      "link": "",
+      "desc": {
+        "zh-TW": "於東海大學進修中，課程共 42 小時，學習 LangChain 與 AI Agent 應用開發，預計 2027 年 1 月結訓。",
+        "en": "Currently taking a 42-hour course at Tunghai University on LLM application development with LangChain and AI agents; expected completion January 2027."
+      },
+      "image": {
+        "url": "",
+        "publicId": "",
+        "alt": {
+          "zh-TW": "LLM 應用開發班：LangChain 與 AI Agent 實務班（進修中）",
+          "en": "LLM Application Development: LangChain & AI Agents (In Progress)"
+        }
+      }
+    },
+    {
+      "id": "ce68d779-a41f-4bcf-b23b-23bc463f0675",
+      "name": {
+        "zh-TW": "Python 深度學習與 AIoT 應用班",
+        "en": "Python Deep Learning & AIoT Applications"
+      },
+      "issuer": {
+        "zh-TW": "職訓局",
+        "en": "Workforce Development Agency"
+      },
+      "year": "2026",
+      "link": "",
+      "desc": {
+        "zh-TW": "於中國生產力中心修習 48 小時，學習 Python 深度學習與 AIoT 應用。",
+        "en": "48-hour course at the China Productivity Center on Python deep learning and AIoT applications."
+      },
+      "image": {
+        "url": "",
+        "publicId": "",
+        "alt": {
+          "zh-TW": "Python 深度學習與 AIoT 應用班",
+          "en": "Python Deep Learning & AIoT Applications"
+        }
+      }
+    },
+    {
+      "id": "325ca84c-4eb4-49e3-bea9-f9035004dbd3",
+      "name": {
+        "zh-TW": "Python 數據分析與多模態大語言模型實戰班",
+        "en": "Python Data Analysis & Multimodal LLM Workshop"
+      },
+      "issuer": {
+        "zh-TW": "職訓局",
+        "en": "Workforce Development Agency"
+      },
+      "year": "2025",
+      "link": "",
+      "desc": {
+        "zh-TW": "於逢甲大學修習 42 小時，學習 Python 數據分析與多模態大語言模型實作。",
+        "en": "42-hour hands-on course at Feng Chia University on Python data analysis and multimodal large language models."
+      },
+      "image": {
+        "url": "",
+        "publicId": "",
+        "alt": {
+          "zh-TW": "Python 數據分析與多模態大語言模型實戰班",
+          "en": "Python Data Analysis & Multimodal LLM Workshop"
+        }
+      }
+    },
+    {
+      "id": "6cfc8dd0-c3d6-4fd3-990a-92cf8df96f37",
+      "name": {
+        "zh-TW": "Python AI 人工智慧與機器學習應用班",
+        "en": "Python AI & Machine Learning Applications"
+      },
+      "issuer": {
+        "zh-TW": "職訓局",
+        "en": "Workforce Development Agency"
+      },
+      "year": "2020",
+      "link": "",
+      "desc": {
+        "zh-TW": "於國立雲林科技大學修習 47 小時，學習 Python 人工智慧與機器學習應用。",
+        "en": "47-hour course at National Yunlin University of Science and Technology on Python AI and machine learning applications."
+      },
+      "image": {
+        "url": "",
+        "publicId": "",
+        "alt": {
+          "zh-TW": "Python AI 人工智慧與機器學習應用班",
+          "en": "Python AI & Machine Learning Applications"
+        }
+      }
+    },
     {
       "id": "1bc826ec-6181-4734-8df3-4132510b87a0",
       "name": {
