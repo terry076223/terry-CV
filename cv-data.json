@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-27T13:54:25.707Z",
+  "updatedAt": "2026-12-27T14:09:04.499Z",
   "defaultLocale": "zh-TW",
   "supportedLocales": [
     "zh-TW",
@@ -119,6 +119,52 @@
     }
   },
   "projects": [
+    {
+      "id": "37f9c044-4b97-484a-ae3f-a40bddcbdf23",
+      "featured": false,
+      "order": 1,
+      "track": "fullstack-ai",
+      "name": {
+        "zh-TW": "AI 家系圖",
+        "en": "AI Genogram Generator"
+      },
+      "summary": {
+        "zh-TW": "家系圖是社工與個管人員了解個案家庭的重要工具，但手工整理成員與關係相當費時。本作品提供 AI 問答與訪談逐字稿兩種輸入方式，由大型語言模型（LLM）從對話或文字中整理家庭成員及彼此關係，自動產生家系圖，將零散的口述資訊轉為一目瞭然的家庭結構。",
+        "en": "Genograms help social workers and case managers understand a client's family, but mapping members and relationships by hand takes time. This project offers two inputs, AI-guided Q&A and interview transcripts. A large language model (LLM) identifies family members and how they are related, then generates the genogram automatically, turning scattered verbal information into a clear picture of the family."
+      },
+      "highlights": [
+        {
+          "zh-TW": "AI 問答建圖：以對話方式逐步蒐集家庭成員與關係，不必從空白畫布開始繪製",
+          "en": "AI-guided Q&A: collects family members and relationships through conversation, with no blank canvas to start from"
+        },
+        {
+          "zh-TW": "逐字稿轉圖：直接由訪談逐字稿擷取人物、親屬與婚姻關係，產生家系圖",
+          "en": "Transcript to genogram: extracts people, kinship and marital ties directly from interview transcripts"
+        },
+        {
+          "zh-TW": "JSON 結構化輸出：控制 LLM 以固定 JSON 格式輸出成員與關係資料，讓程式能穩定解析並轉為家系圖",
+          "en": "Structured JSON output: constrains the LLM to return member and relationship data in a fixed JSON format, so it can be parsed reliably and rendered as a genogram"
+        },
+        {
+          "zh-TW": "應用情境：可用於社工訪視、個案管理與家庭評估的前期資料整理",
+          "en": "Use cases: early-stage information gathering for social work visits, case management and family assessment"
+        }
+      ],
+      "tech": [
+        "LLM",
+        "JSON 結構化輸出"
+      ],
+      "linkStatus": "private",
+      "linkUrl": "",
+      "image": {
+        "url": "",
+        "publicId": "",
+        "alt": {
+          "zh-TW": "AI 家系圖",
+          "en": "AI Genogram Generator"
+        }
+      }
+    },
     {
       "id": "3d51466a-d86b-414c-b873-f650389b11d7",
       "featured": true,
@@ -255,7 +301,7 @@
         "en": "Data Analyst / Fullstack & AI Collaboration"
       },
       "summary": {
-        "zh-TW": "【技術開發與環境部署】\n參與前端、後端及資料庫系統開發，具備 Linux 環境部署與 Git 團隊版本控管協作經驗；專案推進期間主動支援 SA（系統分析）與 PM（專案管理），確保技術規格與業務邏輯精準對接。\n\n【大型專案實績】\n參與「石化企業數據戰情室」RFP 規劃與「新竹縣社政數據儀表板」建置；獨立開發「政府標案商機自動監測系統」，協助公司贏得「台北市銀髮族計畫」。\n\n【個人榮譽與 AI 實戰】\n獲推薦評選為「年度貢獻工程師」；入選公司 AI 核心團隊並於集團 AI 競賽獲第 9 名；撰寫 AI 應用專文榮獲「學習優作獎」。",
+        "zh-TW": "【技術開發與環境部署】\n參與前端、後端及資料庫系統開發，具備 Linux 環境部署與 Git 團隊版本控管協作經驗；專案推進期間主動支援 SA（系統分析）與 PM（專案管理），確保技術規格與業務邏輯精準對接。\n\n【大型專案實績】\n參與「石化企業數據戰情室」RFP 規劃與「新竹縣社政數據儀表板」建置；獨立開發「政府標案商機自動監測系統」，協助公司贏得「台北市銀髮族計畫」。\n\n【個人榮譽與 AI 實戰】\n獲推薦評選為「年度貢獻工程師」；入選公司 AI 核心團隊並於集團 AI 競賽獲第 9 名；撰寫自我學習應用專文榮獲「學習優作獎」。",
         "en": "Engineering & Deployment: Contributed to frontend, backend, and database development with Linux deployment and Git team workflows; proactively supported SA (System Analysis) and PM coordination to align technical specs with business requirements.\n\nEnterprise Delivery: Contributed to the Petrochemical Enterprise Data War-Room RFP architecture and the Hsinchu County Social-Welfare Data Dashboard; independently built the Automated Government Tender Monitoring System that helped win the Taipei City Senior Care Program.\n\nRecognition & AI Practice: Selected as Annual Contributing Engineer, joined the company AI Core Team (9th place in the SYSTEX Group AI Competition), and received the Learning Excellence Award for AI technical articles."
       },
       "highlights": [
