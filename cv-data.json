@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-30T03:36:38.129Z",
+  "updatedAt": "2026-12-30T03:37:21.574Z",
   "defaultLocale": "zh-TW",
   "supportedLocales": [
     "zh-TW",
@@ -22,7 +22,7 @@
       "zh-TW": "劉昱宏 Terry Liu",
       "en": "Terry Liu (Yu-Hung Liu)"
     },
-    "initials": "TL",
+    "initials": "TY",
     "location": {
       "zh-TW": "台灣",
       "en": "Taiwan"
@@ -841,8 +841,8 @@
         "en": "Won Silver in the enterprise category (cross-domain innovation) with the TIST team for a youth resource reporting and risk early-warning platform. Building on a live youth reporting system, the proposal adds AI risk alerts, smart case dispatch and intervention plan generation, integrating data from seven agencies."
       },
       "image": {
-        "url": "https://res.cloudinary.com/zhmv5zmc/image/upload/v1798359033/terry-cv/award/hy9dkbx5kzmg5qc3vawz.png",
-        "publicId": "terry-cv/award/hy9dkbx5kzmg5qc3vawz",
+        "url": "https://res.cloudinary.com/zhmv5zmc/image/upload/v1798601531/terry-cv/award/o6h6c5ycl61czxyjauwc.jpg",
+        "publicId": "terry-cv/award/o6h6c5ycl61czxyjauwc",
         "alt": {
           "zh-TW": "2026 新竹縣智慧沙盒創新計畫競賽－企業組「企業創新獎」銀獎",
           "en": "2026 Hsinchu County Smart Sandbox Innovation Competition — Silver, Enterprise Innovation Award"
